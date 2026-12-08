@@ -6,7 +6,7 @@ A 3D learning runner game for children aged 5 to 8. It works on phones, tablets 
 
 Run down the road, collect coins, and run through the gate with the right answer. Questions are read aloud and adapt to the child.
 
-## Learning (49 steps in 5 subjects)
+## Learning (74 learning steps in 5 subjects)
 - **Numbers:** counting to 5, 10 and 20, number words, numbers 1–20, 1–100 and 1–200, what comes next or before, biggest and smallest, counting by 2s, 5s and 10s, tens and ones
 - **Alphabet:** matching letters, big and small letters, next, missing and previous letters, alphabet order
 - **Phonics:** first, middle and last sounds, rhymes, blends (fr, st, cl…), sh/ch/th, magic e
@@ -28,3 +28,9 @@ Swipe left/right to change lanes, swipe up or tap to jump, swipe down to slide. 
 Progress is saved on the device only. Open **For grown-ups** in the menu to see it.
 
 Built with [three.js](https://threejs.org/).
+
+## Shapes and time (new subject)
+Shapes, colours, colour patterns, counting sides, days of the week, months, and telling the time (o'clock and half past).
+
+## Power-ups
+Magnet (pulls coins in), Shield (blocks one bump), Super jump, Double coins, Slow motion, and on learning runs a Hint that greys out one wrong answer (the child still chooses).

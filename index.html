@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Coin Dash 3D</title>
-<meta name="claude:search" content="A 3D learning runner game for children aged 5 to 8 that works on phones, tablets and computers and can be installed like an app. The child runs through ten worlds collecting coins and steers through the gate with the right answer to questions on numbers to 200, the alphabet, phonics, words, adding and taking away, all read aloud. Questions adapt to the child, stars unlock ten worlds, coins unlock nine runners plus a make-your-own runner, each world has its own music, and a grown-ups panel shows progress.">
+<meta name="claude:search" content="A 3D learning runner game for children aged 5 to 8 that works on phones, tablets and computers and can be installed like an app. The child runs through ten worlds collecting coins and steers through the gate with the right answer to questions on numbers to 1000, the alphabet, phonics, words, adding and taking away, shapes and time, all read aloud. Power-ups like a coin magnet, shield and hint help along the way. Questions adapt to the child, stars unlock ten worlds, coins unlock nine runners plus a make-your-own runner, each world has its own music, and a grown-ups panel shows progress.">
 <meta name="theme-color" content="#ffb88a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -45,6 +45,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-
 .dot.b{background:var(--teal)}.dot.x{background:#d9c7d1;position:relative}
 .dot.x::after{content:"";position:absolute;left:-2px;right:-2px;top:45%;height:3px;background:var(--plum);transform:rotate(-40deg)}
 .gap5{width:8px}
+.dot.pat{box-shadow:inset 0 0 0 2px rgba(58,31,77,.35)}
+.shp{width:clamp(60px,10vh,96px);height:clamp(60px,10vh,96px)}.clk{width:clamp(76px,14vh,124px);height:clamp(76px,14vh,124px)}
+#pups{position:fixed;left:calc(env(safe-area-inset-left) + 10px);bottom:calc(env(safe-area-inset-bottom) + 12px);display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.pu{background:rgba(58,31,77,.85);color:#fff;border-radius:14px;padding:6px 12px 8px;min-width:130px;font:800 15px "Baloo 2",sans-serif;border-left:6px solid var(--c)}
+.pu b{display:block;line-height:1.1}.pu i{display:block;height:5px;border-radius:3px;background:var(--c);margin-top:4px;transition:width .15s linear}
 .op{font:800 24px "Baloo 2",sans-serif;padding:0 4px}
 #qsay{width:48px;height:48px;border-radius:50%;background:var(--gold);flex:none;display:grid;place-items:center}
 #qsay svg{width:24px;height:24px}
@@ -126,6 +131,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-
 <div id="qbar" hidden><div id="qmain"><div id="qdots"></div><div id="qtext"></div></div>
   <button id="qsay" aria-label="Hear the question again"><svg viewBox="0 0 24 24" fill="#3a1f4d"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="#3a1f4d" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>
 <div id="toast"></div>
+<div id="pups"></div>
 <div id="sndBox"><button id="mute">Sound</button><button id="musicB">Music</button></div>
 
 <div class="ov" id="menu">
@@ -136,7 +142,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-
     <div class="seg" id="modeS"><button data-v="learn">Learn and run</button><button data-v="free">Just run</button></div>
     <div id="learnOpts">
       <div class="lab">Practise</div>
-      <div class="seg grid3" id="subjS"><button data-v="num">Numbers</button><button data-v="abc">Alphabet</button><button data-v="phon">Phonics</button><button data-v="word">Words</button><button data-v="add">Adding</button><button data-v="mix">Mix</button></div>
+      <div class="seg grid3" id="subjS"><button data-v="num">Numbers</button><button data-v="abc">Alphabet</button><button data-v="phon">Phonics</button><button data-v="word">Words</button><button data-v="add">Adding</button><button data-v="shape">Shapes</button><button data-v="mix">Mix</button></div>
       <div class="lab">Age</div>
       <div class="seg" id="ageS"><button data-v="5">5</button><button data-v="6">6</button><button data-v="7">7</button><button data-v="8">8</button></div>
     </div>
@@ -155,6 +161,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-
     </div>
     <p class="hint" id="nowL"></p>
     <p class="hint">Swipe left or right to change lanes, up or tap to jump, down to slide. Keyboard: arrows or WASD.</p>
+    <p class="hint">Grab power-ups: Magnet, Shield, Super jump, Double coins, Slow motion, and Hint on learning runs.</p>
     <button class="ghost" id="installB" hidden>Install on this device</button>
     <p class="ihelp" id="installHelp" hidden></p>
     <button class="ghost" id="grownB">For grown-ups</button>
@@ -185,11 +192,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-
     <ul class="how">
       <li>The learning is the game: your child steers into the gate with the right answer, so every run is practice, not a quiz bolted onto a game.</li>
       <li>It adapts. Four of the last five right on a skill moves up a step. Two misses in a row moves back to the step before. About one question in four reviews an earlier skill.</li>
+      <li>Power-ups add fun without doing the thinking for them: the Hint power-up greys out one wrong answer, but your child still chooses.</li>
       <li>Mistakes are safe. A wrong gate never ends the run; the right answer is shown and read out.</li>
       <li>Every question is read aloud, with dots for counting and small sums, so children who are not reading yet can play.</li>
       <li>Runs are short: ten questions, a few minutes. Sit with them for a run and talk about the answers; that helps most.</li>
       <li>Right answers earn stars, which unlock new worlds, and coins collected unlock new runners. Nothing is ever spent or bought. There are no ads, no purchases and no timers pushing them to keep playing.</li>
-      <li>Steps follow common early-years goals: counting to 10 and adding within 5 around age 5, numbers to 100 and adding within 10 around 6, adding and taking away within 20 and numbers to 200 by 7 to 8; the alphabet, then letter sounds and blends, simple words, sight words, opposites and sentences.</li>
+      <li>Steps follow common early-years goals: counting to 10 and adding within 5 around age 5, numbers to 100 and adding within 10 around 6, adding and taking away within 20 and numbers to 200 by 7 to 8; the alphabet, then letter sounds and blends, simple words, sight words, opposites and sentences; shapes, colours, patterns, days, months and telling the time to the half hour.</li>
     </ul>
     <button class="ghost" id="resetB">Reset progress</button>
     <button class="big" id="closeG">Done</button>
@@ -240,18 +248,24 @@ const NUM=[
  {name:'Number before, to 100',g(){const n=rnd(12,100),c=n-1;return pack(c,[n+1,n-10,c-1],{q:`? , ${n}`,say:`What number comes just before ${n}?`,fact:`${c} comes before ${n}`,fs:`${c} comes before ${n}`})}},
  {name:'Count by 10s to 100',g(){const s=10*rnd(0,7),c=s+30;return pack(c,[c+1,c+5,c-10],{q:`${s}, ${s+10}, ${s+20}, ?`,say:`${s}, ${s+10}, ${s+20}. What comes next?`,fact:`Counting by 10s: ${c}`,fs:`counting by tens, next is ${c}`})}},
  {name:'Count by 2s and 5s',g(){const st=any([2,5]),s=st*rnd(0,8),c=s+3*st;return pack(c,[c+1,c+st,c-1],{q:`${s}, ${s+st}, ${s+2*st}, ?`,say:`${s}, ${s+st}, ${s+2*st}. What comes next?`,fact:`Counting by ${st}s: ${c}`,fs:`counting by ${st}s, next is ${c}`})}},
+ {name:'Even numbers',g(){const e=2*rnd(1,10),o=new Set();while(o.size<2)o.add(2*rnd(0,9)+1);return pack(e,[...o],{q:'Find the even number',say:'Which number is even? Even numbers share into twos.',fact:`${e} is even`,fs:`${e} is even`})}},
  {name:'Tens and ones',g(){const t=rnd(1,9),o=rnd(1,9),c=t*10+o;return pack(c,[o*10+t,c+10,t+o],{q:`${t} tens and ${o} ones`,say:`${t} tens and ${o} ones. What number is it?`,fact:`${t} tens + ${o} ones = ${c}`,fs:`${t} tens and ${o} ones make ${c}`})}},
  {name:'Find numbers 1 to 200',g(){const n=rnd(101,200);return pack(n,shuf([n+10,n-10,n+1,n-1,n-100+(n-100<10?10:0)].filter(x=>x>0)),find(n))}},
  {name:'What comes next, to 200',g(){const n=rnd(98,197),c=n+2;return pack(c,[c+1,c+10,n],nextQs(n,c))}},
- {name:'Biggest number, to 200',g(){const b=rnd(20,99);return pack(Math.max(b+100,b+rnd(1,9)),[b,b+rnd(1,9)],{q:'Biggest number?',say:'Which number is the biggest?',fact:`${b+100} is biggest`,fs:`${b+100} is the biggest`})}}
+ {name:'Biggest number, to 200',g(){const b=rnd(20,99);return pack(Math.max(b+100,b+rnd(1,9)),[b,b+rnd(1,9)],{q:'Biggest number?',say:'Which number is the biggest?',fact:`${b+100} is biggest`,fs:`${b+100} is the biggest`})}},
+ {name:'Count by 100s',g(){const s=100*rnd(0,6),c=s+300;return pack(c,[c+10,c+100,c-100],{q:`${s}, ${s+100}, ${s+200}, ?`,say:`${s}, ${s+100}, ${s+200}. What comes next?`,fact:`Counting by 100s: ${c}`,fs:`counting by hundreds, next is ${c}`})}},
+ {name:'Hundreds, tens and ones',g(){const h=rnd(1,9),t=rnd(0,9),o=rnd(1,9),c=h*100+t*10+o;return pack(c,[h*100+o*10+t,c+100,c+10],{q:`${h} hundreds, ${t} tens, ${o} ones`,say:`${h} hundreds, ${t} tens and ${o} ones. What number is it?`,fact:`${h}00 + ${t}0 + ${o} = ${c}`,fs:`${h} hundreds, ${t} tens and ${o} ones make ${c}`})}},
+ {name:'What comes next, to 1000',g(){const n=rnd(198,997),c=n+2;return pack(c,[c+1,c+10,n],nextQs(n,c))}}
 ];
 const ALPHA=[
  {name:'Match the letter',g(){const L=any('ABCDEFGHIKLMNOPRSTUW'.split(''));return pack(L,sim(L),{q:`Find ${L}`,say:`Find the letter ${L}`,fact:`That's ${L}`,fs:`That is ${L}`})}},
  {name:'Big and small letters',g(){const L=any('ABDEFGHMNPQRT'.split('')),l=L.toLowerCase();return pack(l,sim(L).map(c=>c.toLowerCase()),{q:`${L} goes with?`,say:`Find the small letter that goes with big ${L}`,fact:`${L} and ${l}`,fs:`big ${L}, small ${l}`})}},
+ {name:'Find the vowel',g(){const v=any('AEIOU'.split(''));return pack(v,shuf('BCDFGHJKLMNPRSTVWZ'.split('')),{q:'Find the vowel',say:'Find the vowel. The vowels are A, E, I, O and U.',fact:`${v} is a vowel`,fs:`${v} is a vowel`})}},
  {name:'Small to big letters',g(){const L=any('ABDEFGHMNPQRT'.split('')),l=L.toLowerCase();return pack(L,sim(L),{q:`${l} goes with?`,say:`Find the big letter that goes with small ${l}`,fact:`${l} and ${L}`,fs:`small ${l}, big ${L}`})}},
  {name:'Which letter comes next?',g(){const i=rnd(0,23),c=AB[i+2];return pack(c,[AB[i+3]||'A',AB[i]],{q:`${AB[i]}, ${AB[i+1]}, ?`,say:`${AB[i]}, ${AB[i+1]}. Which letter comes next?`,fact:`${AB[i]} ${AB[i+1]} ${c}`,fs:`${AB[i]}, ${AB[i+1]}, ${c}`})}},
  {name:'Missing letter',g(){const i=rnd(0,23),c=AB[i+1];return pack(c,[AB[i+3],AB[(i+5)%26]].filter(x=>x!==AB[i]&&x!==AB[i+2]),{q:`${AB[i]} _ ${AB[i+2]}`,say:`${AB[i]}, something, ${AB[i+2]}. Which letter is missing?`,fact:`${AB[i]} ${c} ${AB[i+2]}`,fs:`${AB[i]}, ${c}, ${AB[i+2]}`})}},
  {name:'Which letter comes before?',g(){const i=rnd(1,25),c=AB[i-1];return pack(c,[AB[i+1]||'Y',AB[i-2]||'D'].filter(x=>x!==AB[i]),{q:`? , ${AB[i]}`,say:`Which letter comes just before ${AB[i]}?`,fact:`${c} comes before ${AB[i]}`,fs:`${c} comes before ${AB[i]}`})}},
+ {name:'Small letters in order',g(){const a='abcdefghijklmnopqrstuvwxyz',i=rnd(0,23),c=a[i+2];return pack(c,[a[i+3]||'a',a[i]],{q:`${a[i]}, ${a[i+1]}, ?`,say:`${a[i]}, ${a[i+1]}. Which small letter comes next?`,fact:`${a[i]} ${a[i+1]} ${c}`,fs:`${a[i]}, ${a[i+1]}, ${c}`})}},
  {name:'Which comes first?',g(){const s=new Set();while(s.size<3)s.add(AB[rnd(0,25)]);const v=[...s].sort(),c=v[0];return pack(c,v.slice(1),{q:'First in ABC?',say:'Which letter comes first in the alphabet?',fact:`${v.join(' ')}: ${c} is first`,fs:`${c} comes first`})}}
 ];
 const PHON=[
@@ -259,16 +273,22 @@ const PHON=[
  {name:'Last sounds',g(){const w=any(CVC),L=w[2].toUpperCase();return pack(L,sim(L),{q:'Ends with?',word:w,say:`Which letter does ${w} end with?`,fact:`${w} ends with ${L}`,fs:`${w} ends with ${L}`})}},
  {name:'Middle sounds',g(){const w=any(CVC),v=w[1];return pack(v,shuf('aeiou'.split('').filter(x=>x!==v)),{q:`${w[0]} _ ${w[2]}`,word:w,say:`What sound is in the middle of ${w}?`,fact:`${w}: ${w[0]} ${v} ${w[2]}`,fs:`${w}. The middle sound is ${v}`})}},
  {name:'Rhyming words',g(){const f=shuf(any(RHY).slice()),o=any(RHY.filter(r=>!r.includes(f[0]))),o2=any(RHY.filter(r=>!r.includes(f[0])&&r!==o));return pack(f[1],[any(o),any(o2)],{q:`Rhymes with ${f[0]}?`,say:`Which word rhymes with ${f[0]}?`,fact:`${f[0]}, ${f[1]}!`,fs:`${f[0]} and ${f[1]} rhyme`})}},
+ {name:'Clap the syllables',g(){const W=[['cat',1],['dog',1],['frog',1],['tiger',2],['apple',2],['rabbit',2],['monkey',2],['pencil',2],['banana',3],['elephant',3],['butterfly',3],['dinosaur',3],['caterpillar',4],['watermelon',4]],[w,n]=any(W);return pack(n,[1,2,3,4],{q:`Claps in ${w}?`,say:`Clap it out. How many claps in ${w}?`,fact:`${w}: ${n} clap${n>1?'s':''}`,fs:`${w} has ${n} clap${n>1?'s':''}`})}},
  {name:'Blends',g(){const [w,d]=any(BL),o=[...new Set(BL.map(x=>x[1]))].filter(b=>b!==d);return pack(d,shuf(o.filter(b=>b[0]===d[0])).concat(shuf(o.filter(b=>b[0]!==d[0]))),{q:'Starts with?',word:w,say:`Which sound does ${w} start with?`,fact:`${w} starts with ${d}`,fs:`${w} starts with ${d}`})}},
+ {name:'Ending sounds',g(){const W=[['ring','ng'],['king','ng'],['song','ng'],['sink','nk'],['pink','nk'],['bank','nk'],['nest','st'],['fast','st'],['list','st'],['hand','nd'],['sand','nd'],['pond','nd']],[w,d]=any(W);return pack(d,shuf(['ng','nk','st','nd']),{q:'Ends with?',word:w,say:`Which sound does ${w} end with?`,fact:`${w} ends with ${d}`,fs:`${w} ends with ${d}`})}},
  {name:'Sounds sh, ch, th',g(){const W=[['ship','sh'],['shop','sh'],['fish','sh'],['chip','ch'],['chin','ch'],['lunch','ch'],['thin','th'],['bath','th'],['moth','th']];const [w,d]=any(W);return pack(d,['sh','ch','th'],{q:'Which sound?',word:w,say:`Which sound can you hear in ${w}?`,fact:`${w} has ${d}`,fs:`${w} has the ${d} sound`})}},
- {name:'Magic e words',g(){const p=any(MAGIC),w=any(p),o=p[0]===w?p[1]:p[0],x=any(any(MAGIC.filter(q=>q!==p)));return pack(w,[o,x],Object.assign(wordQ(w),{fact:`That says ${w}`}))}}
+ {name:'Magic e words',g(){const p=any(MAGIC),w=any(p),o=p[0]===w?p[1]:p[0],x=any(any(MAGIC.filter(q=>q!==p)));return pack(w,[o,x],Object.assign(wordQ(w),{fact:`That says ${w}`}))}},
+ {name:'Vowel teams',g(){const W=[['boat','oa'],['coat','oa'],['road','oa'],['rain','ai'],['tail','ai'],['paint','ai'],['tree','ee'],['feet','ee'],['sheep','ee'],['moon','oo'],['spoon','oo'],['food','oo'],['leaf','ea'],['seat','ea']],[w,d]=any(W),same=x=>(x==='ee'&&d==='ea')||(x==='ea'&&d==='ee');return pack(d,shuf(['oa','ai','ee','oo','ea'].filter(x=>!same(x))),{q:'Which sound?',word:w,say:`Which spelling makes the sound in ${w}?`,fact:`${w} has ${d}`,fs:`${w} is spelt with ${d.split('').join(' ')}`})}}
 ];
 const WORDS=[
  {name:'Read the word',g(){const w=any(CVC),d=shuf(CVC.filter(x=>x!==w&&(x[0]===w[0]||x[2]===w[2]||x[1]===w[1])));while(d.length<2)d.push(any(CVC.filter(x=>x!==w&&!d.includes(x))));return pack(w,d,wordQ(w))}},
  {name:'Sight words',g(){const s=any(SIGHT);return pack(s[0],s.slice(1),wordQ(s[0]))}},
  {name:'Opposites',g(){const p=any(OPP),r=Math.random()<.5,a=r?p[0]:p[1],b=r?p[1]:p[0],o=shuf(OPP.filter(q=>q!==p).flat());return pack(b,o,{q:`Opposite of ${a}?`,say:`What is the opposite of ${a}?`,fact:`${a} and ${b}`,fs:`The opposite of ${a} is ${b}`})}},
+ {name:'Same meaning',g(){const P=[['big','large'],['small','little'],['happy','glad'],['fast','quick'],['shout','yell'],['start','begin'],['close','shut'],['sick','ill'],['sad','upset'],['smart','clever']],p=any(P);return pack(p[1],shuf(P.filter(x=>x!==p).flat()),{q:`Same as ${p[0]}?`,say:`Which word means the same as ${p[0]}?`,fact:`${p[0]} = ${p[1]}`,fs:`${p[0]} means the same as ${p[1]}`})}},
  {name:'Longer words',g(){const w=any(BLEND),d=shuf(BLEND.filter(x=>x!==w&&(x[0]===w[0]||x.slice(-1)===w.slice(-1))));while(d.length<2)d.push(any(BLEND.filter(x=>x!==w&&!d.includes(x))));return pack(w,d,wordQ(w))}},
+ {name:'Compound words',g(){const W=[['sun','flower','sunflower'],['rain','bow','rainbow'],['foot','ball','football'],['star','fish','starfish'],['cup','cake','cupcake'],['snow','man','snowman'],['butter','fly','butterfly'],['pop','corn','popcorn'],['bed','room','bedroom'],['tooth','brush','toothbrush']],[a,b,c]=any(W),o=shuf(W.filter(x=>x[2]!==c));return pack(c,[a+o[0][1],o[1][0]+b],{q:`${a} + ${b} = ?`,say:`${a} and ${b}. What word do they make?`,fact:`${a} + ${b} = ${c}`,fs:`${a} and ${b} make ${c}`})}},
  {name:'One and many',g(){const [s,p]=any(PLU),wrong=p.endsWith('es')?s+'s':s+'es';return pack(p,[s,wrong],{q:`One ${s}, two ___`,say:`One ${s}. Two what?`,fact:`One ${s}, two ${p}`,fs:`One ${s}, two ${p}`})}},
+ {name:'Yesterday words',g(){const v=any(['jump','walk','play','help','kick','look','cook','paint','climb','jump','pull','wash']);return pack(v+'ed',[v+'s',v+'ing'],{q:`Today I ${v}. Yesterday I ___`,say:`Today I ${v}. Yesterday I what?`,fact:`Yesterday I ${v}ed`,fs:`Yesterday I ${v}ed`})}},
  {name:'Finish the sentence',g(){const [t,a,d]=any(SENT);return pack(a,d,{q:t,say:t.replace('___','blank')+' Which word fits?',fact:t.replace('___',a),fs:t.replace('___',a)})}}
 ];
 const ADD=[
@@ -277,19 +297,38 @@ const ADD=[
  {name:'Doubles',g(){const a=rnd(1,10),c=a+a;return pack(c,[c+1,c-1,c+2],Object.assign(sumQ(a,a,c),{fact:`Double ${a} is ${c}`}))}},
  {name:'Make 10',g(){const a=rnd(1,9),c=10-a;return pack(c,nearNums(c,0,10),{q:`${a} + ? = 10`,say:`${a} plus what makes 10?`,fact:`${a} + ${c} = 10`,fs:`${a} plus ${c} makes 10`})}},
  {name:'Take away within 10',g(){const a=rnd(3,10),b=rnd(1,a-1),c=a-b;return pack(c,nearNums(c,0,10),Object.assign(sumQ(a,b,c,'-'),{dots:age<=6?dotsSum(a,'-',b):null}))}},
+ {name:'Halves',g(){const c=rnd(1,10),a=c*2;return pack(c,[a,c+1,c-1],{q:`Half of ${a}?`,say:`What is half of ${a}?`,fact:`Half of ${a} is ${c}`,fs:`Half of ${a} is ${c}`})}},
  {name:'Add within 20',g(){const a=rnd(5,13),b=rnd(2,20-a),c=a+b;return pack(c,nearNums(c,5,22),sumQ(a,b,c))}},
  {name:'Missing number',g(){const a=rnd(3,12),c=rnd(a+2,20),b=c-a;return pack(b,nearNums(b,1,18),{q:`${a} + ? = ${c}`,say:`${a} plus what makes ${c}?`,fact:`${a} + ${b} = ${c}`,fs:`${a} plus ${b} makes ${c}`})}},
  {name:'Take away within 20',g(){const a=rnd(11,20),b=rnd(2,9),c=a-b;return pack(c,nearNums(c,1,20),sumQ(a,b,c,'-'))}},
+ {name:'Fact families',g(){const a=rnd(2,9),b=rnd(2,9),c=a+b;return pack(a,[b===a?a+1:b,c],{q:`${a} + ${b} = ${c}, so ${c} − ${b} = ?`,say:`${a} plus ${b} is ${c}. So ${c} take away ${b} is?`,fact:`${c} − ${b} = ${a}`,fs:`${c} take away ${b} is ${a}`})}},
+ {name:'Story sums',g(){const N=any(['Sam','Mia','Ben','Ava','Leo','Zoe','Ravi','Noor']),a=rnd(2,9),b=rnd(1,6),T=[[`${N} has ${a} apples and gets ${b} more. How many now?`,a+b],[`There are ${a+b} birds. ${b} fly away. How many are left?`,a],[`${N} has ${a} red balls and ${b} blue balls. How many balls?`,a+b],[`${N} bakes ${a+b} cookies and eats ${b}. How many are left?`,a]],[t,c]=any(T);return pack(c,nearNums(c,0,16),{q:t,say:t,fact:`The answer is ${c}`,fs:`The answer is ${c}`})}},
  {name:'Add three numbers',g(){const a=rnd(1,6),b=rnd(1,6),d=rnd(1,6),c=a+b+d;return pack(c,nearNums(c,3,20),{q:`${a} + ${b} + ${d} = ?`,say:`${a} plus ${b} plus ${d}?`,fact:`${a} + ${b} + ${d} = ${c}`,fs:`${a} plus ${b} plus ${d} is ${c}`})}},
+ {name:'Groups of 2, 5 and 10',g(){const s=any([2,5,10]),n=rnd(2,5),c=s*n;return pack(c,[c+s,c-s,s+n],{q:`${n} groups of ${s}`,say:`${n} groups of ${s}. How many altogether?`,dots:s<=5?{groups:[n,s]}:null,fact:`${n} × ${s} = ${c}`,fs:`${n} groups of ${s} make ${c}`})}},
  {name:'Add tens',g(){const a=10*rnd(1,8),b=10*rnd(1,9-a/10),c=a+b;return pack(c,[c+10,c-10,c+1],sumQ(a,b,c))}},
+ {name:'Take away tens',g(){const a=10*rnd(3,9),b=10*rnd(1,a/10-1),c=a-b;return pack(c,[c+10,c-10,c+1],sumQ(a,b,c,'-'))}},
  {name:'Add within 100',g(){const a=rnd(11,89),b=rnd(1,Math.max(1,9-a%10)),c=a+b;return pack(c,[c+10,c-1,c+1],sumQ(a,b,c))}},
  {name:'Add two-digit numbers',g(){const a=rnd(1,6)*10+rnd(0,4),b=rnd(1,3)*10+rnd(0,4),c=a+b;return pack(c,[c+10,c-10,c+1],sumQ(a,b,c))}}
 ];
-const TRACK={num:NUM,abc:ALPHA,phon:PHON,word:WORDS,add:ADD};
-const TNAME={num:'Numbers',abc:'Alphabet',phon:'Phonics',word:'Words',add:'Adding and taking away'};
+const COLS={red:'#e63946',blue:'#2b6fd6',yellow:'#ffd60a',green:'#3fb36b',orange:'#ff8a1a',purple:'#8e44ad',pink:'#ff7eb6',brown:'#8b5a2b'};
+const SH1=['circle','square','triangle','rectangle','star','heart'],SIDES={triangle:3,square:4,rectangle:4,pentagon:5,hexagon:6};
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const lab=s=>s[0]==='§'?s.slice(3):s;
+const SHAPE=[
+ {name:'Find the shape',g(){const n=any(SH1);return pack('§s:'+n,shuf(SH1.filter(x=>x!==n)).map(x=>'§s:'+x),{q:`Find the ${n}`,say:`Find the ${n}`,fact:`That's a ${n}`,fs:`That is a ${n}`})}},
+ {name:'Find the colour',g(){const k=Object.keys(COLS),c=any(k);return pack('§c:'+c,shuf(k.filter(x=>x!==c)).map(x=>'§c:'+x),{q:`Find ${c}`,say:`Find the colour ${c}`,fact:`That's ${c}`,fs:`That is ${c}`})}},
+ {name:'Colour patterns',g(){const k=shuf(Object.keys(COLS)),[A,B,C]=k,P=any([[A,B],[A,A,B],[A,B,C],[A,B,B]]),seq=[];for(let i=0;i<6;i++)seq.push(P[i%P.length]);const c=P[6%P.length];return pack('§c:'+c,[A,B,C,k[3]].filter(x=>x!==c).map(x=>'§c:'+x),{q:'What comes next?',say:'Look at the pattern. What colour comes next?',dots:{pattern:seq},fact:`Next is ${c}`,fs:`Next comes ${c}`})}},
+ {name:'Count the sides',g(){const n=any(Object.keys(SIDES)),c=SIDES[n];return pack(c,[c+1,c-1,c+2],{q:'How many sides?',say:'How many sides does this shape have? Count them.',dots:{shape:n},fact:`A ${n} has ${c} sides`,fs:`A ${n} has ${c} sides`})}},
+ {name:'Days of the week',g(){const i=rnd(0,6),c=DAYS[(i+2)%7];return pack(c,[DAYS[(i+3)%7],DAYS[i]],{q:`${DAYS[i]}, ${DAYS[(i+1)%7]}, ?`,say:`${DAYS[i]}, ${DAYS[(i+1)%7]}. Which day comes next?`,fact:`Then ${c}`,fs:`After ${DAYS[(i+1)%7]} comes ${c}`})}},
+ {name:"Clock: o'clock",g(){const h=rnd(1,12),f=x=>`${(x+11)%12+1} o'clock`;return pack(f(h),[f(h+1),f(h+5)],{q:'What time is it?',say:'What time does the clock say?',dots:{clock:[h,0]},fact:`It's ${f(h)}`,fs:`It is ${f(h)}`})}},
+ {name:'Clock: half past',g(){const h=rnd(1,12),n=h%12+1;return pack(`half past ${h}`,[`half past ${n}`,`${h} o'clock`],{q:'What time is it?',say:'What time does the clock say?',dots:{clock:[h,30]},fact:`It's half past ${h}`,fs:`It is half past ${h}`})}},
+ {name:'Months of the year',g(){const i=rnd(0,11),c=MONTHS[(i+2)%12];return pack(c,[MONTHS[(i+3)%12],MONTHS[i]],{q:`${MONTHS[i]}, ${MONTHS[(i+1)%12]}, ?`,say:`${MONTHS[i]}, ${MONTHS[(i+1)%12]}. Which month comes next?`,fact:`Then ${c}`,fs:`After ${MONTHS[(i+1)%12]} comes ${c}`})}}
+];
+const TRACK={num:NUM,abc:ALPHA,phon:PHON,word:WORDS,add:ADD,shape:SHAPE};
+const TNAME={num:'Numbers',abc:'Alphabet',phon:'Phonics',word:'Words',add:'Adding and taking away',shape:'Shapes and time'};
 const TKEYS=Object.keys(TRACK);
 const ix=(t,n)=>Math.max(0,TRACK[t].findIndex(s=>s.name===n));
-const START_N={5:{},6:{num:'Find numbers 1 to 20',abc:'Small to big letters',phon:'First sounds',word:'Read the word',add:'Add within 10'},7:{num:'Find numbers 1 to 100',abc:'Missing letter',phon:'Rhyming words',word:'Sight words',add:'Take away within 10'},8:{num:'Count by 2s and 5s',abc:'Which comes first?',phon:'Blends',word:'Opposites',add:'Missing number'}};
+const START_N={5:{},6:{num:'Find numbers 1 to 20',abc:'Small to big letters',phon:'First sounds',word:'Read the word',add:'Add within 10'},7:{num:'Find numbers 1 to 100',abc:'Missing letter',phon:'Rhyming words',word:'Sight words',add:'Take away within 10'},8:{num:'Count by 2s and 5s',abc:'Which comes first?',phon:'Blends',word:'Opposites',add:'Missing number',shape:"Clock: o'clock"}};START_N[6].shape='Colour patterns';START_N[7].shape='Count the sides';
 const startLvl=a=>{const o={};TKEYS.forEach(t=>o[t]=START_N[a][t]?ix(t,START_N[a][t]):0);return o};
 const OLDN={num:['Count to 5','Count to 10','Find numbers 1 to 20','What comes next, to 20','Biggest number, to 20','Find numbers 1 to 100','What comes next, to 100','Number before, to 100','Count by 10s to 100','Find numbers 1 to 200','What comes next, to 200','Biggest number, to 200'],abc:['Match the letter','Big and small letters','Which letter comes next?','Which letter comes before?'],phon:['First sounds','Last sounds','Middle sounds','Rhyming words','Sounds sh, ch, th'],word:['Read the word','Sight words','Longer words'],add:['Add within 5','Add within 10','Make 10','Add within 20','Add tens','Add within 100']};
 let age=store.get('age',6),subj=store.get('subj2','mix'),mode=store.get('mode','learn');
@@ -303,7 +342,7 @@ const pget=(t,i)=>prog[pk(t,i)]||(prog[pk(t,i)]={n:0,c:0,last:[]});
 function saveL(){const o={};TKEYS.forEach(t=>o[t]=TRACK[t][lvl[t]].name);store.set('lvl3',o);store.set('prog3',prog)}
 saveL();
 let turn=rnd(0,4);
-const tracksNow=()=>subj==='mix'?TKEYS:[subj];
+const tracksNow=()=>subj==='mix'?TKEYS:[subj];if(!(subj in TRACK)&&subj!=='mix')subj='mix';
 function nextQ(){const t=subj==='mix'?TKEYS[turn++%TKEYS.length]:subj;const top=lvl[t];
   const i=top>0&&Math.random()<.25?rnd(0,top-1):top;const Q=TRACK[t][i].g();Q.t=t;Q.i=i;return Q}
 let runNotes=[];
@@ -407,13 +446,29 @@ const coinG=new THREE.CylinderGeometry(.36,.36,.09,22);coinG.rotateX(Math.PI/2);
 const coinM=new THREE.MeshStandardMaterial({color:0xffcf3f,metalness:.55,roughness:.3,emissive:0x6b4300});
 const GCOL=[0x2ec4b6,0xff6b9a,0x8e6cff];
 const labelCache={};
-function labelMat(s){if(labelCache[s])return labelCache[s];const t=tex((x,w,h)=>{x.fillStyle='#fff8f1';x.fillRect(0,0,w,h);x.strokeStyle='#3a1f4d';x.lineWidth=12;x.strokeRect(6,6,w-12,h-12);x.fillStyle='#3a1f4d';const f=s.length>3?Math.max(44,92-(s.length-3)*12):100;x.font=`800 ${f}px "Baloo 2", Nunito, sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(s,w/2,h/2+6)},256,128);
+function shapePts(n,cx,cy,r){const P=(k,rot,rr)=>{const a=[];for(let i=0;i<k;i++){const t=rot+i*Math.PI*2/k;a.push([cx+Math.cos(t)*(rr||r),cy+Math.sin(t)*(rr||r)])}return a};
+  if(n==='triangle')return P(3,-Math.PI/2);if(n==='square')return P(4,Math.PI/4,r*1.1);if(n==='pentagon')return P(5,-Math.PI/2);if(n==='hexagon')return P(6,0);
+  if(n==='rectangle')return [[cx-r*1.5,cy-r*.75],[cx+r*1.5,cy-r*.75],[cx+r*1.5,cy+r*.75],[cx-r*1.5,cy+r*.75]];
+  if(n==='star'){const a=[];for(let i=0;i<10;i++){const t=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;a.push([cx+Math.cos(t)*rr,cy+Math.sin(t)*rr])}return a}return null}
+function drawShape(x,n,cx,cy,r,col){x.fillStyle=col;x.beginPath();if(n==='circle')x.arc(cx,cy,r,0,Math.PI*2);
+  else if(n==='heart'){x.moveTo(cx,cy+r);x.bezierCurveTo(cx-r*1.6,cy-r*.1,cx-r*.7,cy-r*1.3,cx,cy-r*.45);x.bezierCurveTo(cx+r*.7,cy-r*1.3,cx+r*1.6,cy-r*.1,cx,cy+r)}
+  else shapePts(n,cx,cy,r).forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.fill()}
+function shapeSVG(n){if(n==='circle')return '<circle cx="50" cy="50" r="38"/>';const p=shapePts(n,50,52,38);return '<polygon points="'+p.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')+'"/>'}
+function clockSVG(h,m){const ha=((h%12)+m/60)*30,ma=m*6,hand=(a,l,w)=>`<line x1="50" y1="50" x2="${50+Math.sin(a*Math.PI/180)*l}" y2="${50-Math.cos(a*Math.PI/180)*l}" stroke="#3a1f4d" stroke-width="${w}" stroke-linecap="round"/>`;
+  let t='';for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;t+=`<text x="${50+Math.sin(a)*35}" y="${54-Math.cos(a)*35}" font-size="11" font-weight="800" text-anchor="middle" fill="#3a1f4d">${i}</text>`}
+  return `<svg class="clk" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#3a1f4d" stroke-width="4"/>${t}${hand(ha,22,6)}${hand(ma,33,4)}<circle cx="50" cy="50" r="4" fill="#ff6b5b"/></svg>`}
+function labelMat(s){if(labelCache[s])return labelCache[s];const t=tex((x,w,h)=>{x.fillStyle='#fff8f1';x.fillRect(0,0,w,h);x.strokeStyle='#3a1f4d';x.lineWidth=12;x.strokeRect(6,6,w-12,h-12);
+  if(s.startsWith('§s:')){drawShape(x,s.slice(3),w/2,h/2,38,'#ff6b5b');return}
+  if(s.startsWith('§c:')){x.fillStyle=COLS[s.slice(3)];x.beginPath();x.arc(w/2,h/2,44,0,Math.PI*2);x.fill();x.lineWidth=5;x.strokeStyle='#3a1f4d';x.stroke();return}
+  x.fillStyle='#3a1f4d';let f=100;x.font=`800 ${f}px "Baloo 2", Nunito, sans-serif`;while(f>30&&x.measureText(s).width>w-34){f-=4;x.font=`800 ${f}px "Baloo 2", Nunito, sans-serif`}x.textAlign='center';x.textBaseline='middle';x.fillText(s,w/2,h/2+6)},256,128);
   return labelCache[s]=new THREE.MeshBasicMaterial({map:t})}
-function makeGate(Q){const g=new THREE.Group();Q.a.forEach((s,i)=>{const x=LANES[i],pm=M(GCOL[i]);
-  g.add(part(pm,.16,3.3,.16,x-.98,1.65,0),part(pm,.16,3.3,.16,x+.98,1.65,0),part(pm,2.1,.14,.2,x,3.3,0));
-  g.add(part(labelMat(s),1.8,.9,.1,x,2.75,0));
-  const cur=new THREE.Mesh(new THREE.PlaneGeometry(1.8,2.25),new THREE.MeshBasicMaterial({color:GCOL[i],transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false}));cur.position.set(x,1.15,0);g.add(cur)});
+function makeGate(Q){const g=new THREE.Group();Q.a.forEach((s,i)=>{const x=LANES[i],pm=M(GCOL[i]),tag=o=>{o.userData.lane=i;g.add(o)};
+  [part(pm,.16,3.3,.16,x-.98,1.65,0),part(pm,.16,3.3,.16,x+.98,1.65,0),part(pm,2.1,.14,.2,x,3.3,0),part(labelMat(s),1.8,.9,.1,x,2.75,0)].forEach(tag);
+  const cur=new THREE.Mesh(new THREE.PlaneGeometry(1.8,2.25),new THREE.MeshBasicMaterial({color:GCOL[i],transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false}));cur.position.set(x,1.15,0);tag(cur)});
   g.userData={gate:1,Q};return g}
+const greyM=M(0x9a8fa3);
+function dimGate(g){const u=g.userData;if(u.done||u.dim!=null)return false;const w=any([0,1,2].filter(i=>i!==u.Q.ok));u.dim=w;
+  g.children.forEach(o=>{if(o.userData.lane!==w)return;if(o.geometry.type==='PlaneGeometry'){o.material=o.material.clone();o.material.opacity=.03}else if(o.material.map){o.material=o.material.clone();o.material.color.set(0x8a8a8a)}else o.material=greyM});return true}
 let objs=[];
 function add(o,x,y,z){o.position.set(x,y,z);S.add(o);objs.push(o)}
 function addCoin(x,y,z){const c=new THREE.Mesh(coinG,coinM);c.userData={coin:1};add(c,x,y,z)}
@@ -422,8 +477,24 @@ function spawnRow(z){const order=shuf([0,1,2]);
   const n=two?2:1,types=mode==='learn'&&age===5?['low','wall']:['low','high','wall'];
   for(let i=0;i<n;i++){const l=order[i],t=any(types);add(makeObs(t),LANES[l],0,z);
     if(t==='low'&&Math.random()<.5)for(let k=0;k<5;k++)addCoin(LANES[l],1+Math.sin(k/4*Math.PI)*1.5,z+4-k*2)}
-  if(Math.random()<.85)for(let k=0;k<6;k++)addCoin(LANES[order[n]],1,z+5-k*2.2)}
+  if(Math.random()<.85)for(let k=0;k<6;k++)addCoin(LANES[order[n]],1,z+5-k*2.2);
+  maybePU(order[n],z-10)}
 function clearObjs(){objs.forEach(o=>S.remove(o));objs=[]}
+const PU={magnet:{name:'Magnet',d:8,col:0xff4d5a,tip:'Pulls coins to you'},shield:{name:'Shield',d:12,col:0x4db8ff,tip:'Blocks one bump'},boots:{name:'Super jump',d:10,col:0x3fcf6a,tip:'Jump extra high'},
+  double:{name:'Double coins',d:10,col:0xffcf3f,tip:'Every coin counts twice'},slow:{name:'Slow motion',d:7,col:0xb48cff,tip:'Everything slows down'},hint:{name:'Hint',d:0,col:0xff9f3f,tip:'Greys out a wrong answer'}};
+const puLabel={};
+function puSprite(k){if(!puLabel[k]){const t=tex((x,w,h)=>{x.fillStyle='rgba(58,31,77,.85)';x.beginPath();x.roundRect?x.roundRect(4,8,w-8,h-16,28):x.rect(4,8,w-8,h-16);x.fill();x.fillStyle='#fff';x.font='800 40px "Baloo 2", Nunito, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(PU[k].name,w/2,h/2+3)},256,80);puLabel[k]=new THREE.SpriteMaterial({map:t,depthWrite:false})}
+  const s=new THREE.Sprite(puLabel[k]);s.scale.set(1.9,.6,1);s.position.y=1.25;return s}
+function makePU(k){const g=new THREE.Group(),i=new THREE.Group(),c=PU[k].col,m=new THREE.MeshLambertMaterial({color:c,emissive:c,emissiveIntensity:.35}),wm=M(0xffffff);g.add(i);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.62,.06,8,32),new THREE.MeshBasicMaterial({color:c}));i.add(ring);
+  if(k==='magnet'){const u=new THREE.Mesh(new THREE.TorusGeometry(.3,.11,8,20,Math.PI),m);u.rotation.z=Math.PI;i.add(u,part(wm,.22,.18,.22,-.3,.09,0),part(wm,.22,.18,.22,.3,.09,0))}
+  else if(k==='shield'){const sh=new THREE.Mesh(SPH,m);sh.scale.set(.38,.45,.12);i.add(sh,part(wm,.08,.4,.05,0,0,-.1),part(wm,.3,.08,.05,0,.05,-.1))}
+  else if(k==='boots'){i.add(part(m,.34,.22,.5,0,-.15,0),part(m,.26,.3,.26,0,.08,.1));const a=new THREE.Mesh(new THREE.ConeGeometry(.16,.3,8),wm);a.position.y=.42;i.add(a)}
+  else if(k==='double'){[-.14,.14].forEach((x,j)=>{const cc=new THREE.Mesh(coinG,coinM);cc.position.set(x,j*.1-.05,j*.05);i.add(cc)})}
+  else if(k==='slow'){const f=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,.1,24),wm);f.rotation.x=Math.PI/2;i.add(f,part(m,.05,.28,.04,0,.12,-.07),part(m,.2,.05,.04,.09,0,-.07))}
+  else if(k==='hint'){const b=new THREE.Mesh(SPH,m);b.scale.setScalar(.3);b.position.y=.08;i.add(b,part(M(0x9aa3ad),.2,.18,.2,0,-.3,0))}
+  g.add(puSprite(k));g.userData={pu:k,spin:i};return g}
+function maybePU(lane,z){if(Math.random()>.2)return;const ks=Object.keys(PU).filter(k=>k!=='hint'||mode==='learn');add(makePU(any(ks)),LANES[lane],1.2,z)}
 
 /* characters */
 const PAL={skin:['#ffdbb5','#f1c27d','#c68642','#8d5524','#5a3825'],hair:['#2b1a12','#5b3a1f','#d9a441','#c0392b','#3b3b8f'],shirt:['#ff7a1a','#2ec4b6','#e63946','#6a4cff','#ffd60a','#2b2d42'],pants:['#2b59c3','#3a3a3a','#7a8b4b','#c97b4a','#e86aa6']};
@@ -506,7 +577,11 @@ const SFX={
  go(){[0,0,7].forEach((s,i)=>tone(hz(72+s+(i===2?5:0)),i===2?.3:.12,{type:'triangle',v:.06,at:i*.16}))},
  finish(){[0,4,7,12,7,12,16].forEach((s,i)=>tone(hz(67+s),.24,{type:'triangle',v:.06,at:i*.12}))},
  unlock(){[0,7,12,16,19,24].forEach((s,i)=>tone(hz(72+s),.28,{type:'triangle',v:.05,at:i*.1}));noise(.8,{type:'highpass',f:5000,v:.02,at:.5})},
- pause(){tone(hz(72),.1,{type:'triangle',v:.04});tone(hz(65),.16,{type:'triangle',v:.04,at:.1})}
+ pause(){tone(hz(72),.1,{type:'triangle',v:.04});tone(hz(65),.16,{type:'triangle',v:.04,at:.1})},
+ power(){[0,4,7,11,14,19].forEach((s,i)=>tone(hz(74+s),.14,{type:'square',v:.024,at:i*.045}));noise(.35,{type:'highpass',f:6000,v:.025,at:.1})},
+ powerEnd(){tone(hz(84),.12,{type:'triangle',v:.04});tone(hz(77),.2,{type:'triangle',v:.04,at:.1})},
+ shield(){noise(.35,{f:3200,f2:500,v:.09});tone(hz(88),.35,{type:'triangle',v:.05,f2:hz(70)})},
+ hint(){[0,7,12].forEach((s,i)=>tone(hz(79+s),.2,{type:'sine',v:.05,at:i*.08}))}
 };
 let song=null,mStep=0,mNext=0,mTimer=0;
 function seeded(n){return()=>{n=(n*1664525+1013904223)%4294967296;return n/4294967296}}
@@ -533,6 +608,7 @@ function toast(a,b,cls){const t=$('#toast');t.className=cls;t.textContent=a;if(b
 
 /* ================= GAME ================= */
 let dist=0,coins=0,speed=13,spawnAcc=0,gap=20,ph=0,deadT=0,shake=0,inv=0,hearts=3,best=store.get('best',0),shown=-1,clock=0;
+let pow={},hintNext=false,puDraw=0;
 let curQ=null,asked=0,right=0,rowsSince=0,ending=0,streak=0,combo=0,lastCoin=-9,stepSign=1,wasAir=false,starsAtStart=0,nextStarD=250;const QN=10;
 const P={lane:1,x:0,y:0,vy:0,slide:0};
 const score=()=>Math.floor(dist)+coins*10;
@@ -545,16 +621,25 @@ function drawQ(){const b=$('#qbar');if(!curQ){b.hidden=true;return}b.hidden=fals
   if(D&&D.n)for(let i=0;i<D.n;i++){dot('');if(D.n>10&&i%5===4&&i<D.n-1){const g=document.createElement('span');g.className='gap5';d.appendChild(g)}}
   else if(D&&D.op==='+'){for(let i=0;i<D.a;i++)dot('');const o=document.createElement('span');o.className='op';o.textContent='+';d.appendChild(o);for(let i=0;i<D.b;i++)dot('b')}
   else if(D&&D.op==='-')for(let i=0;i<D.a;i++)dot(i>=D.a-D.b?'x':'');
+  else if(D&&D.groups)for(let g=0;g<D.groups[0];g++){for(let i=0;i<D.groups[1];i++)dot(g%2?'b':'');if(g<D.groups[0]-1){const s=document.createElement('span');s.className='gap5';d.appendChild(s)}}
+  else if(D&&D.pattern){D.pattern.forEach(c=>{const s=document.createElement('span');s.className='dot pat';s.style.background=COLS[c];d.appendChild(s)});const q=document.createElement('span');q.className='op';q.textContent='?';d.appendChild(q)}
+  else if(D&&D.shape)d.innerHTML='<svg class="shp" viewBox="0 0 100 100" fill="#ff6b5b">'+shapeSVG(D.shape)+'</svg>';
+  else if(D&&D.clock)d.innerHTML=clockSVG(D.clock[0],D.clock[1]);
   d.hidden=!D;$('#qtext').textContent=curQ.q+(curQ.word&&!canSpeak?': '+curQ.word:'')}
-function spawnGate(z){curQ=nextQ();asked++;add(makeGate(curQ),0,0,z);drawQ();say(curQ.say);SFX.gate()}
+function spawnGate(z){curQ=nextQ();asked++;const g=makeGate(curQ);add(g,0,0,z);if(hintNext){hintNext=false;dimGate(g)}drawQ();say(curQ.say);SFX.gate()}
+const shieldMesh=new THREE.Mesh(new THREE.SphereGeometry(1.35,24,16),new THREE.MeshBasicMaterial({color:0x4db8ff,transparent:true,opacity:.22,depthWrite:false}));shieldMesh.visible=false;S.add(shieldMesh);
+function drawPU(){const el=$('#pups');const ks=Object.keys(pow);el.innerHTML=ks.map(k=>`<div class="pu" style="--c:#${new THREE.Color(PU[k].col).getHexString()}"><b>${PU[k].name}</b><i style="width:${Math.max(0,pow[k]/PU[k].d*100)}%"></i></div>`).join('');shieldMesh.visible=!!pow.shield}
+function activatePU(k){SFX.power();if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}
+  if(k==='hint'){const g=objs.find(o=>o.userData.gate&&!o.userData.done);if(g&&dimGate(g)){SFX.hint();toast('Hint!','One wrong answer is grey now','good')}else{hintNext=true;toast('Hint saved!','It will help with the next question','good')}return}
+  pow[k]=PU[k].d;toast(PU[k].name+'!',PU[k].tip,'good');drawPU()}
 function answer(Q,lane){const ok=lane===Q.ok;record(Q,ok);curQ=null;drawQ();
   if(ok){right++;streak++;stars++;store.set('stars',stars);coins+=5;$('#coins').textContent=coins;
     if(streak>=3&&(streak===3||streak%5===0)){coins+=5;$('#coins').textContent=coins;SFX.streak();toast(streak+' in a row!',Q.fact+' · bonus coins','good')}
     else{SFX.right();toast(any(['Yes!','You got it!','Great thinking!','Nice work!']),Q.fact,'good')}
     say('Yes! '+Q.fs)}
-  else{streak=0;SFX.wrong();toast('Good try!','It was '+Q.a[Q.ok]+'. '+Q.fact,'try');say('Good try. '+Q.fs)}
+  else{streak=0;SFX.wrong();toast('Good try!','It was '+lab(Q.a[Q.ok])+'. '+Q.fact,'try');say('Good try. '+Q.fs)}
   if(asked>=QN)ending=1.8}
-function start(){clearObjs();dist=0;coins=0;spawnAcc=0;hearts=3;inv=0;asked=0;right=0;rowsSince=0;ending=0;curQ=null;runNotes=[];shown=-1;streak=0;combo=0;clock=0;nextStarD=250;starsAtStart=stars;wasAir=false;
+function start(){clearObjs();pow={};hintNext=false;drawPU();dist=0;coins=0;spawnAcc=0;hearts=3;inv=0;asked=0;right=0;rowsSince=0;ending=0;curQ=null;runNotes=[];shown=-1;streak=0;combo=0;clock=0;nextStarD=250;starsAtStart=stars;wasAir=false;
   speed=mode==='learn'?10+age*.3:13;gap=20;Object.assign(P,{lane:1,x:0,y:0,vy:0,slide:0});
   setChar();ch.g.rotation.set(0,0,0);
   if(mode==='learn'){spawnRow(-40);$('#scoreL').textContent='Stars';$('#hearts').hidden=false;drawHearts()}
@@ -564,9 +649,9 @@ function start(){clearObjs();dist=0;coins=0;spawnAcc=0;hearts=3;inv=0;asked=0;ri
 function act(a){if(state!=='run')return;
   if(a==='l'&&P.lane>0){P.lane--;SFX.lane()}
   if(a==='r'&&P.lane<2){P.lane++;SFX.lane()}
-  if(a==='u'&&P.y<=.001){P.vy=11.5;P.slide=0;SFX.jump()}
+  if(a==='u'&&P.y<=.001){P.vy=pow.boots?15.5:11.5;P.slide=0;SFX.jump()}
   if(a==='d'){if(P.y>0)P.vy=-22;P.slide=.65;SFX.slide()}}
-function crash(){state='dead';deadT=0;shake=.5;curQ=null;drawQ();SFX.crash();setMusic(.15);if(navigator.vibrate)try{navigator.vibrate(120)}catch(e){}}
+function crash(){pow={};drawPU();state='dead';deadT=0;shake=.5;curQ=null;drawQ();SFX.crash();setMusic(.15);if(navigator.vibrate)try{navigator.vibrate(120)}catch(e){}}
 function finish(){state='over';if(canSpeak)try{speechSynthesis.cancel()}catch(e){}
   const n=$('#oNote');n.innerHTML='';const lines=runNotes.slice();let unlocked=false;
   const bank0=bank;bank+=coins;store.set('bank',bank);
@@ -585,7 +670,8 @@ function finish(){state='over';if(canSpeak)try{speechSynthesis.cancel()}catch(e)
 
 function update(dt){clock+=dt;
   const cap=mode==='learn'?13+age*1.4:31;speed=Math.min(cap,speed+dt*(mode==='learn'?.12:.25));
-  const dz=speed*dt;dist+=dz;roadT.offset.y+=dz/10;walkT.offset.y+=dz/4;
+  for(const k in pow){pow[k]-=dt;if(pow[k]<=0){delete pow[k];SFX.powerEnd();drawPU()}}if((puDraw+=dt)>.15){puDraw=0;drawPU()}
+  const dz=speed*dt*(pow.slow?.6:1);dist+=dz;roadT.offset.y+=dz/10;walkT.offset.y+=dz/4;
   if(mode==='free'&&dist>=nextStarD){nextStarD+=250;stars++;store.set('stars',stars);SFX.streak();toast('Star!','Keep running','good')}
   for(const o of scenery){o.position.z+=dz;if(o.position.z>16)o.position.z-=SL+12;animProp(o,dt)}moveMotes(dt,dz);
   spawnAcc+=dz;
@@ -599,14 +685,18 @@ function update(dt){clock+=dt;
   if(wasAir&&!air)SFX.land();wasAir=air;
   ph+=dt*speed*.55;pose(ph,air);
   const sg=Math.sin(ph)>0?1:-1;if(sg!==stepSign){stepSign=sg;if(!air&&!sl)SFX.step()}
+  shieldMesh.position.set(P.x,P.y+1.2,0);
   ch.g.position.set(P.x,P.y,0);ch.g.rotation.x+=((sl?1.15:0)-ch.g.rotation.x)*Math.min(1,dt*18);ch.g.rotation.z=(P.x-LANES[P.lane])*.25;
   inv=Math.max(0,inv-dt);ch.g.visible=inv<=0||Math.floor(inv*10)%2===0;
   for(let i=objs.length-1;i>=0;i--){const o=objs[i];o.position.z+=dz;const u=o.userData;
-    if(u.coin){o.rotation.y+=dt*5;
-      if(Math.abs(o.position.z)<.8&&Math.abs(o.position.x-P.x)<.9&&Math.abs(o.position.y-(P.y+(sl?.5:1.1)))<1.2){S.remove(o);objs.splice(i,1);coins++;$('#coins').textContent=coins;combo=clock-lastCoin<.6?combo+1:0;lastCoin=clock;SFX.coin(combo);continue}}
+    if(u.pu){u.spin.rotation.y+=dt*2.5;o.position.y=1.2+Math.sin(clock*4)*.15;
+      if(Math.abs(o.position.z)<.9&&Math.abs(o.position.x-P.x)<1&&Math.abs(o.position.y-(P.y+(sl?.5:1.1)))<1.4){S.remove(o);objs.splice(i,1);activatePU(u.pu);continue}}
+    else if(u.coin){o.rotation.y+=dt*5;if(pow.magnet&&o.position.z>-16&&o.position.z<1){const f=Math.min(1,dt*7);o.position.x+=(P.x-o.position.x)*f;o.position.y+=(P.y+1.1-o.position.y)*f}
+      if(Math.abs(o.position.z)<.8&&Math.abs(o.position.x-P.x)<.9&&Math.abs(o.position.y-(P.y+(sl?.5:1.1)))<1.2){S.remove(o);objs.splice(i,1);coins+=pow.double?2:1;$('#coins').textContent=coins;combo=clock-lastCoin<.6?combo+1:0;lastCoin=clock;SFX.coin(combo);continue}}
     else if(u.gate){if(!u.done&&o.position.z>-.1){u.done=true;let li=0;LANES.forEach((x,k)=>{if(Math.abs(x-P.x)<Math.abs(LANES[li]-P.x))li=k});answer(u.Q,li)}}
     else if(inv<=0&&Math.abs(o.position.z)<u.d/2+.3&&Math.abs(o.position.x-P.x)<1.1){
       const hit=u.type==='wall'||(u.type==='low'&&P.y<.75)||(u.type==='high'&&!sl);
+      if(hit&&pow.shield){delete pow.shield;drawPU();SFX.shield();inv=1;shake=.2;S.remove(o);objs.splice(i,1);toast('Shield saved you!','','good');continue}
       if(hit){if(mode==='learn'){hearts--;drawHearts();if(hearts<=0){crash();return}inv=1.6;shake=.3;SFX.bump();if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}S.remove(o);objs.splice(i,1);toast('Bump!','Jump, slide or change lanes','try');continue}crash();return}}
     if(o.position.z>10){S.remove(o);objs.splice(i,1)}}
   if(ending){ending-=dt;if(ending<=0){ending=0;finish();return}}
@@ -645,7 +735,7 @@ function pause(){if(state!=='run')return;state='paused';if(canSpeak)try{speechSy
 function resume(){state='run';show(null);last=performance.now();SFX.click();setMusic(.5);if(curQ)say(curQ.say)}
 $('#pause').onclick=pause;$('#resume').onclick=resume;$('#qsay').onclick=()=>{if(curQ)say(curQ.say)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if(AC)AC.suspend()}else if(AC&&state!=='paused')AC.resume()});
-const toMenu=()=>{state='menu';clearObjs();curQ=null;P.x=0;P.y=0;setChar();drawMenu();setMusic(.25);SFX.click();show('#menu')};
+const toMenu=()=>{pow={};drawPU();state='menu';clearObjs();curQ=null;P.x=0;P.y=0;setChar();drawMenu();setMusic(.25);SFX.click();show('#menu')};
 $('#quit').onclick=toMenu;$('#toMenu').onclick=toMenu;$('#again').onclick=start;$('#play').onclick=start;
 
 /* ================= MENUS ================= */
