@@ -13,11 +13,11 @@ Run down the road, collect coins, and run through the gate with the right answer
 - **Words:** simple words, sight words, opposites, longer words, one and many, finish the sentence
 - **Adding and taking away:** within 5, 10 and 20, doubles, make 10, missing number, three numbers, tens, two-digit sums
 
-## Worlds (10)
-Right answers (and every 250 m in Just run) earn stars, which unlock new worlds, each with its own music: Sunset City, Sunny Beach (15 stars), Snowy Village (40), Candy Land (75), Space Station (120), Jungle Trail (170), Desert Dunes (220), Under the Sea (280), Dino Valley (350), Cloud Kingdom (430).
+## Worlds (15)
+Right answers (and every 250 m in Just run) earn stars, which unlock new worlds, each with its own music: Sunset City, Sunny Beach (15 stars), Snowy Village (40), Candy Land (75), Space Station (120), Jungle Trail (170), Desert Dunes (220), Under the Sea (280), Dino Valley (350), Cloud Kingdom (430), Rainbow Farm (520), Autumn Forest (620), Pirate Cove (730), Night City (850), Volcano Island (1000).
 
-## Runners (9 + your own)
-Coins collected unlock new runners (nothing is ever spent): Rio, Maya and Kai from the start, Zara (100 coins), Leo (250), Bunny (500), Robo (900), Dino Kid (1400), Star Queen (2000). Or make your own with a name, skin, hair colour and style, clothes and a hat.
+## Runners (15 + your own)
+Coins collected unlock new runners (nothing is ever spent): Rio, Maya and Kai from the start, Zara (100 coins), Leo (250), Bunny (500), Robo (900), Dino Kid (1400), Star Queen (2000), Kit Cat (2700), Captain Finn (3500), Chef Pip (4500), Nova (5500), Sage Wizard (6500), Super Bolt (8000). Or make your own with a name, skin, hair colour and style, clothes and a hat.
 
 ## Install on a phone
 Open the link in Chrome on Android and tap **Install on this device** in the menu (or Chrome menu → *Install app*). It then opens full screen from the home screen and works offline.
