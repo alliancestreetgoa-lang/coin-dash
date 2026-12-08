@@ -1,13 +1,27 @@
 # Coin Dash 3D
 
-A 3D learning runner game for children aged 5 to 8, made for phones (works in Chrome on Android).
+A 3D learning runner game for children aged 5 to 8. It works on phones, tablets and computers, in portrait or landscape, and can be installed like an app.
 
-Run down a sunset street, collect coins, and run through the gate with the right answer. Questions are read aloud and adapt to the child.
+**Play:** https://alliancestreetgoa-lang.github.io/coin-dash/
 
-**Subjects:** Numbers (counting, 1–100, 1–200), Alphabet, Phonics, Words, Adding, or Mix.
+Run down the road, collect coins, and run through the gate with the right answer. Questions are read aloud and adapt to the child.
 
-**Controls:** swipe left/right to change lanes, swipe up or tap to jump, swipe down to slide. On a computer: arrow keys or WASD.
+## Learning (49 steps in 5 subjects)
+- **Numbers:** counting to 5, 10 and 20, number words, numbers 1–20, 1–100 and 1–200, what comes next or before, biggest and smallest, counting by 2s, 5s and 10s, tens and ones
+- **Alphabet:** matching letters, big and small letters, next, missing and previous letters, alphabet order
+- **Phonics:** first, middle and last sounds, rhymes, blends (fr, st, cl…), sh/ch/th, magic e
+- **Words:** simple words, sight words, opposites, longer words, one and many, finish the sentence
+- **Adding and taking away:** within 5, 10 and 20, doubles, make 10, missing number, three numbers, tens, two-digit sums
 
-Progress is saved on the device only. Open "For grown-ups" in the menu to see it.
+## Worlds
+Right answers earn stars, which unlock new worlds, each with its own music: Sunset City, Sunny Beach (15 stars), Snowy Village (40), Candy Land (75), Space Station (120).
 
-Built with [three.js](https://threejs.org/). The whole game is a single `index.html` file.
+## Install on a phone
+Open the link in Chrome on Android and tap **Install on this device** in the menu (or Chrome menu → *Install app*). It then opens full screen from the home screen and works offline.
+
+## Controls
+Swipe left/right to change lanes, swipe up or tap to jump, swipe down to slide. On a computer: arrow keys or WASD.
+
+Progress is saved on the device only. Open **For grown-ups** in the menu to see it.
+
+Built with [three.js](https://threejs.org/).
