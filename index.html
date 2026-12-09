@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Coin Dash 3D</title>
-<meta name="claude:search" content="A 3D learning runner game for children aged 5 to 8 that works on phones, tablets and computers and can be installed like an app. The child runs through fifteen worlds collecting coins and steers through the gate with the right answer to questions on numbers to 1000, the alphabet, phonics, words, adding and taking away, shapes and time, all read aloud. Power-ups like a coin magnet, shield and hint help along the way. Questions adapt to the child, stars unlock fifteen worlds, coins unlock fifteen runners plus a make-your-own runner, each world has its own music, and a grown-ups panel shows progress.">
+<meta name="claude:search" content="A 3D learning runner game for children aged 5 to 8 that works on phones, tablets and computers and can be installed like an app. The child runs through fifteen worlds collecting coins and steers through the gate with the right answer to questions on numbers to 1000, numbers before and after, the alphabet, phonics, words, adding and taking away, shapes and time, all read aloud. Power-ups like a coin magnet, shield and hint help along the way. Questions adapt to the child, stars unlock fifteen worlds, coins unlock fifteen runners plus a make-your-own runner, each world has its own music, and a grown-ups panel shows progress.">
 <meta name="theme-color" content="#ffb88a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -71,6 +71,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
 .grid3{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}
 .seg button{background:#f1e4ea;border-radius:14px;min-height:var(--btn);font:800 17px "Baloo 2",sans-serif;border:3px solid transparent;padding:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg button.two{white-space:normal;line-height:1}
 .seg button.on{background:#fff;border-color:var(--plum)}
 .seg .wb{white-space:normal;line-height:1.1;padding:6px 4px;min-height:58px;font-size:15px}
 .wb small{display:block;font:700 11px Nunito,sans-serif;opacity:.75;margin-top:2px}
@@ -142,7 +143,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-
     <div class="seg" id="modeS"><button data-v="learn">Learn and run</button><button data-v="free">Just run</button></div>
     <div id="learnOpts">
       <div class="lab">Practise</div>
-      <div class="seg grid3" id="subjS"><button data-v="num">Numbers</button><button data-v="abc">Alphabet</button><button data-v="phon">Phonics</button><button data-v="word">Words</button><button data-v="add">Adding</button><button data-v="shape">Shapes</button><button data-v="mix">Mix</button></div>
+      <div class="seg grid3" id="subjS"><button data-v="num">Numbers</button><button data-v="ord" class="two">Before &amp; After</button><button data-v="abc">Alphabet</button><button data-v="phon">Phonics</button><button data-v="word">Words</button><button data-v="add">Adding</button><button data-v="shape">Shapes</button><button data-v="mix">Mix</button></div>
       <div class="lab">Age</div>
       <div class="seg" id="ageS"><button data-v="5">5</button><button data-v="6">6</button><button data-v="7">7</button><button data-v="8">8</button></div>
     </div>
@@ -329,19 +330,35 @@ const SHAPE=[
  {name:'Clock: half past',g(){const h=rnd(1,12),n=h%12+1;return pack(`half past ${h}`,[`half past ${n}`,`${h} o'clock`],{q:'What time is it?',say:'What time does the clock say?',dots:{clock:[h,30]},fact:`It's half past ${h}`,fs:`It is half past ${h}`})}},
  {name:'Months of the year',g(){const i=rnd(0,11),c=MONTHS[(i+2)%12];return pack(c,[MONTHS[(i+3)%12],MONTHS[i]],{q:`${MONTHS[i]}, ${MONTHS[(i+1)%12]}, ?`,say:`${MONTHS[i]}, ${MONTHS[(i+1)%12]}. Which month comes next?`,fact:`Then ${c}`,fs:`After ${MONTHS[(i+1)%12]} comes ${c}`})}}
 ];
-const TRACK={num:NUM,abc:ALPHA,phon:PHON,word:WORDS,add:ADD,shape:SHAPE};
-const TNAME={num:'Numbers',abc:'Alphabet',phon:'Phonics',word:'Words',add:'Adding and taking away',shape:'Shapes and time'};
+const befQ=(lo,hi)=>{const n=rnd(lo+1,hi),c=n-1;return pack(c,[n+1,n-10,c-1],{q:`? , ${n}`,say:`What number comes just before ${n}?`,fact:`${c} comes before ${n}`,fs:`${c} comes before ${n}`})};
+const aftQ=(lo,hi)=>{const n=rnd(lo,hi-1),c=n+1;return pack(c,[n-1,n+10,c+1],{q:`${n} , ?`,say:`What number comes just after ${n}?`,fact:`${c} comes after ${n}`,fs:`${c} comes after ${n}`})};
+const misQ=(lo,hi)=>{const n=rnd(lo,hi-2),c=n+1;return pack(c,[c+10,n+3,c-10],{q:`${n} , ? , ${n+2}`,say:`${n}, something, ${n+2}. Which number is missing?`,fact:`${n}, ${c}, ${n+2}`,fs:`${n}, ${c}, ${n+2}`})};
+const ORD=[
+ {name:'Number after, to 10',g(){return aftQ(1,10)}},
+ {name:'Number before, to 10',g(){return befQ(1,10)}},
+ {name:'Number after, to 20',g(){return aftQ(9,20)}},
+ {name:'Number before, to 20',g(){return befQ(10,20)}},
+ {name:'Missing number, to 20',g(){return misQ(1,20)}},
+ {name:'Number after, to 100',g(){return aftQ(19,100)}},
+ {name:'Number before, to 100',g(){return befQ(20,100)}},
+ {name:'Missing number, to 100',g(){return misQ(19,100)}},
+ {name:'Number after, to 200',g(){return aftQ(99,200)}},
+ {name:'Number before, to 200',g(){return befQ(100,200)}},
+ {name:'Missing number, to 200',g(){return misQ(98,200)}}
+];
+const TRACK={num:NUM,ord:ORD,abc:ALPHA,phon:PHON,word:WORDS,add:ADD,shape:SHAPE};
+const TNAME={num:'Numbers',ord:'Before and after',abc:'Alphabet',phon:'Phonics',word:'Words',add:'Adding and taking away',shape:'Shapes and time'};
 const TKEYS=Object.keys(TRACK);
 const ix=(t,n)=>Math.max(0,TRACK[t].findIndex(s=>s.name===n));
-const START_N={5:{},6:{num:'Find numbers 1 to 20',abc:'Small to big letters',phon:'First sounds',word:'Read the word',add:'Add within 10'},7:{num:'Find numbers 1 to 100',abc:'Missing letter',phon:'Rhyming words',word:'Sight words',add:'Take away within 10'},8:{num:'Count by 2s and 5s',abc:'Which comes first?',phon:'Blends',word:'Opposites',add:'Missing number',shape:"Clock: o'clock"}};START_N[6].shape='Colour patterns';START_N[7].shape='Count the sides';
+const START_N={5:{},6:{num:'Find numbers 1 to 20',abc:'Small to big letters',phon:'First sounds',word:'Read the word',add:'Add within 10'},7:{num:'Find numbers 1 to 100',abc:'Missing letter',phon:'Rhyming words',word:'Sight words',add:'Take away within 10'},8:{num:'Count by 2s and 5s',abc:'Which comes first?',phon:'Blends',word:'Opposites',add:'Missing number',shape:"Clock: o'clock"}};START_N[6].shape='Colour patterns';START_N[7].shape='Count the sides';START_N[7].ord='Number after, to 100';START_N[8].ord='Number after, to 200';
 const startLvl=a=>{const o={};TKEYS.forEach(t=>o[t]=START_N[a][t]?ix(t,START_N[a][t]):0);return o};
 const OLDN={num:['Count to 5','Count to 10','Find numbers 1 to 20','What comes next, to 20','Biggest number, to 20','Find numbers 1 to 100','What comes next, to 100','Number before, to 100','Count by 10s to 100','Find numbers 1 to 200','What comes next, to 200','Biggest number, to 200'],abc:['Match the letter','Big and small letters','Which letter comes next?','Which letter comes before?'],phon:['First sounds','Last sounds','Middle sounds','Rhyming words','Sounds sh, ch, th'],word:['Read the word','Sight words','Longer words'],add:['Add within 5','Add within 10','Make 10','Add within 20','Add tens','Add within 100']};
 let age=store.get('age',6),subj=store.get('subj2','mix'),mode=store.get('mode','learn');
 if(!(subj in TRACK)&&subj!=='mix')subj='mix';
 let prog=store.get('prog3',null),lvl=startLvl(age);
-if(!prog){prog={};const op=store.get('prog2',{});for(const k in op){const t=TKEYS.find(t=>k.startsWith(t)&&/^\d+$/.test(k.slice(t.length)));const nm=t&&OLDN[t][+k.slice(t.length)];if(nm)prog[t+':'+nm]=op[k]}}
+if(!prog){prog={};const op=store.get('prog2',{});for(const k in op){const t=TKEYS.find(t=>k.startsWith(t)&&/^\d+$/.test(k.slice(t.length)));const nm=t&&(OLDN[t]||[])[+k.slice(t.length)];if(nm)prog[t+':'+nm]=op[k]}}
 const ln=store.get('lvl3',null),ol=store.get('lvl2',null);
-TKEYS.forEach(t=>{const nm=ln?ln[t]:ol&&OLDN[t][ol[t]];if(nm)lvl[t]=ix(t,nm)});
+TKEYS.forEach(t=>{const nm=ln?ln[t]:ol&&(OLDN[t]||[])[ol[t]];if(nm)lvl[t]=ix(t,nm)});
 const pk=(t,i)=>t+':'+TRACK[t][i].name;
 const pget=(t,i)=>prog[pk(t,i)]||(prog[pk(t,i)]={n:0,c:0,last:[]});
 function saveL(){const o={};TKEYS.forEach(t=>o[t]=TRACK[t][lvl[t]].name);store.set('lvl3',o);store.set('prog3',prog)}
