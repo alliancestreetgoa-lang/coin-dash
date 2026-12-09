@@ -53,10 +53,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-
 .op{font:800 24px "Baloo 2",sans-serif;padding:0 4px}
 #qsay{width:48px;height:48px;border-radius:50%;background:var(--gold);flex:none;display:grid;place-items:center}
 #qsay svg{width:24px;height:24px}
-#toast{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%) scale(.9);background:var(--card);border-radius:20px;padding:12px 20px;font:800 clamp(22px,1.5vw + 18px,34px)/1.15 "Baloo 2",sans-serif;text-align:center;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:88vw;box-shadow:0 10px 30px rgba(58,31,77,.3)}
+#toast{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%) scale(.9);background:var(--card);border-radius:12px;padding:5px 12px;font:800 clamp(15px,.5vw + 13px,19px)/1.1 "Baloo 2",sans-serif;text-align:center;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:88vw;box-shadow:0 10px 30px rgba(58,31,77,.3)}
 #toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 #toast.good{color:#16806f}#toast.try{color:var(--plum)}
-#toast small{display:block;font:700 clamp(14px,.5vw + 13px,18px) Nunito,sans-serif;color:var(--plum);opacity:.8}
+#toast small{display:block;font:700 clamp(11px,.2vw + 10px,13px) Nunito,sans-serif;color:var(--plum);opacity:.8}
 #sndBox{position:fixed;left:calc(env(safe-area-inset-left) + 10px);top:calc(env(safe-area-inset-top) + 10px);display:flex;gap:6px;z-index:2}
 #sndBox button{height:var(--btn);padding:0 14px;border-radius:999px;background:rgba(58,31,77,.82);color:#fff;font:800 14px Nunito,sans-serif}
 #sndBox button.off{opacity:.55;text-decoration:line-through}
@@ -115,7 +115,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-
   .card h1{font-size:28px}.card h2{font-size:26px}.sub{margin:2px 0 6px;font-size:14px}.lab{margin:8px 0 4px}
   #qbar{top:calc(env(safe-area-inset-top) + 8px);width:min(44vw,440px);padding:6px 6px 6px 12px;border-radius:16px}
   #qtext{font-size:22px}.dot{width:13px}#qsay{width:44px;height:44px}
-  #toast{top:55%;font-size:22px}
+  #toast{top:55%;font-size:15px}
   .big{min-height:50px;font-size:22px}}
 /* very small phones */
 @media (max-width:350px){.seg button{font-size:15px}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}#qbar{top:calc(env(safe-area-inset-top) + 60px)}}
@@ -237,8 +237,9 @@ const wordQ=w=>({q:'Find the word',word:w,say:`Find the word ${w}`,fact:`That sa
 const big=(lo,hi,minQ)=>{const s=new Set();while(s.size<3)s.add(rnd(lo,hi));const v=[...s],m=minQ?Math.min(...v):Math.max(...v),w=minQ?'smallest':'biggest';return pack(m,v.filter(x=>x!==m),{q:`${minQ?'Smallest':'Biggest'} number?`,say:`Which number is the ${w}?`,fact:`${m} is ${w}`,fs:`${m} is the ${w}`})};
 const NUM=[
  {name:'Count to 5',g(){const n=rnd(1,5);return pack(n,nearNums(n,1,7),{q:'How many?',say:'How many dots?',dots:{n},fact:`${n}!`,fs:`${n} dots`})}},
- {name:'Count to 10',g(){const n=rnd(4,10);return pack(n,nearNums(n,1,12),{q:'How many?',say:'How many dots?',dots:{n},fact:`${n}!`,fs:`${n} dots`})}},
- {name:'Count to 20',g(){const n=rnd(11,20);return pack(n,nearNums(n,8,22),{q:'How many?',say:'How many dots? Count in fives.',dots:{n},fact:`${n}!`,fs:`${n} dots`})}},
+ {name:'Count 6 to 10',g(){const n=rnd(6,10);return pack(n,nearNums(n,1,12),{q:'How many?',say:'How many dots?',dots:{n},fact:`${n}!`,fs:`${n} dots`})}},
+ {name:'Count 11 to 15',g(){const n=rnd(11,15);return pack(n,nearNums(n,8,18),{q:'How many?',say:'How many dots? Count in fives.',dots:{n},fact:`${n}!`,fs:`${n} dots`})}},
+ {name:'Count 16 to 20',g(){const n=rnd(16,20);return pack(n,nearNums(n,13,22),{q:'How many?',say:'How many dots? Count in fives.',dots:{n},fact:`${n}!`,fs:`${n} dots`})}},
  {name:'Find numbers 1 to 20',g(){const n=rnd(1,20);return pack(n,shuf([n+10,n-10,n+1,n-1,+String(n).split('').reverse().join('')].filter(x=>x>0&&x<=30)),find(n))}},
  {name:'Number words to 10',g(){const n=rnd(1,10);return pack(n,nearNums(n,0,12),{q:NW[n],say:'Read the word. Which number is it?',fact:`${NW[n]} is ${n}`,fs:`${NW[n]} is ${n}`})}},
  {name:'What comes next, to 20',g(){const n=rnd(1,18),c=n+2;return pack(c,[c+1,n,c+2],nextQs(n,c))}},
@@ -333,24 +334,15 @@ const SHAPE=[
 const befQ=(lo,hi)=>{const n=rnd(lo+1,hi),c=n-1;return pack(c,[n+1,n-10,c-1],{q:`? , ${n}`,say:`What number comes just before ${n}?`,fact:`${c} comes before ${n}`,fs:`${c} comes before ${n}`})};
 const aftQ=(lo,hi)=>{const n=rnd(lo,hi-1),c=n+1;return pack(c,[n-1,n+10,c+1],{q:`${n} , ?`,say:`What number comes just after ${n}?`,fact:`${c} comes after ${n}`,fs:`${c} comes after ${n}`})};
 const misQ=(lo,hi)=>{const n=rnd(lo,hi-2),c=n+1;return pack(c,[c+10,n+3,c-10],{q:`${n} , ? , ${n+2}`,say:`${n}, something, ${n+2}. Which number is missing?`,fact:`${n}, ${c}, ${n+2}`,fs:`${n}, ${c}, ${n+2}`})};
-const ORD=[
- {name:'Number after, to 10',g(){return aftQ(1,10)}},
- {name:'Number before, to 10',g(){return befQ(1,10)}},
- {name:'Number after, to 20',g(){return aftQ(9,20)}},
- {name:'Number before, to 20',g(){return befQ(10,20)}},
- {name:'Missing number, to 20',g(){return misQ(1,20)}},
- {name:'Number after, to 100',g(){return aftQ(19,100)}},
- {name:'Number before, to 100',g(){return befQ(20,100)}},
- {name:'Missing number, to 100',g(){return misQ(19,100)}},
- {name:'Number after, to 200',g(){return aftQ(99,200)}},
- {name:'Number before, to 200',g(){return befQ(100,200)}},
- {name:'Missing number, to 200',g(){return misQ(98,200)}}
-];
+const BANDS=[[1,5],[6,10],[11,15],[16,20],[21,25],[26,30],[31,35],[36,40],[41,45],[46,50],[51,60],[61,70],[71,80],[81,90],[91,100],[101,120],[121,140],[141,160],[161,180],[181,200]];
+const baQ=(lo,hi)=>{const k=rnd(0,2);if(k===0)return aftQ(Math.max(1,lo-1),hi);if(k===1)return befQ(lo,hi);return misQ(Math.max(1,lo-1),hi)};
+const ORD=BANDS.map(([lo,hi])=>({name:`Before and after, ${lo} to ${hi}`,g(){return baQ(lo,hi)}}));
 const TRACK={num:NUM,ord:ORD,abc:ALPHA,phon:PHON,word:WORDS,add:ADD,shape:SHAPE};
 const TNAME={num:'Numbers',ord:'Before and after',abc:'Alphabet',phon:'Phonics',word:'Words',add:'Adding and taking away',shape:'Shapes and time'};
 const TKEYS=Object.keys(TRACK);
-const ix=(t,n)=>Math.max(0,TRACK[t].findIndex(s=>s.name===n));
-const START_N={5:{},6:{num:'Find numbers 1 to 20',abc:'Small to big letters',phon:'First sounds',word:'Read the word',add:'Add within 10'},7:{num:'Find numbers 1 to 100',abc:'Missing letter',phon:'Rhyming words',word:'Sight words',add:'Take away within 10'},8:{num:'Count by 2s and 5s',abc:'Which comes first?',phon:'Blends',word:'Opposites',add:'Missing number',shape:"Clock: o'clock"}};START_N[6].shape='Colour patterns';START_N[7].shape='Count the sides';START_N[7].ord='Number after, to 100';START_N[8].ord='Number after, to 200';
+const RENAMED={'Count to 10':'Count 6 to 10','Count to 20':'Count 11 to 15','Number after, to 10':'Before and after, 1 to 5','Number before, to 10':'Before and after, 6 to 10','Number after, to 20':'Before and after, 11 to 15','Number before, to 20':'Before and after, 16 to 20','Missing number, to 20':'Before and after, 16 to 20','Number after, to 100':'Before and after, 51 to 60','Number before, to 100':'Before and after, 71 to 80','Missing number, to 100':'Before and after, 91 to 100','Number after, to 200':'Before and after, 101 to 120','Number before, to 200':'Before and after, 141 to 160','Missing number, to 200':'Before and after, 181 to 200'};
+const ix=(t,n)=>{let i=TRACK[t].findIndex(s=>s.name===n);if(i<0&&RENAMED[n])i=TRACK[t].findIndex(s=>s.name===RENAMED[n]);return Math.max(0,i)};
+const START_N={5:{},6:{num:'Find numbers 1 to 20',abc:'Small to big letters',phon:'First sounds',word:'Read the word',add:'Add within 10'},7:{num:'Find numbers 1 to 100',abc:'Missing letter',phon:'Rhyming words',word:'Sight words',add:'Take away within 10'},8:{num:'Count by 2s and 5s',abc:'Which comes first?',phon:'Blends',word:'Opposites',add:'Missing number',shape:"Clock: o'clock"}};START_N[6].shape='Colour patterns';START_N[7].shape='Count the sides';START_N[6].ord='Before and after, 6 to 10';START_N[7].ord='Before and after, 21 to 25';START_N[8].ord='Before and after, 51 to 60';
 const startLvl=a=>{const o={};TKEYS.forEach(t=>o[t]=START_N[a][t]?ix(t,START_N[a][t]):0);return o};
 const OLDN={num:['Count to 5','Count to 10','Find numbers 1 to 20','What comes next, to 20','Biggest number, to 20','Find numbers 1 to 100','What comes next, to 100','Number before, to 100','Count by 10s to 100','Find numbers 1 to 200','What comes next, to 200','Biggest number, to 200'],abc:['Match the letter','Big and small letters','Which letter comes next?','Which letter comes before?'],phon:['First sounds','Last sounds','Middle sounds','Rhyming words','Sounds sh, ch, th'],word:['Read the word','Sight words','Longer words'],add:['Add within 5','Add within 10','Make 10','Add within 20','Add tens','Add within 100']};
 let age=store.get('age',6),subj=store.get('subj2','mix'),mode=store.get('mode','learn');
@@ -493,13 +485,13 @@ function shapeSVG(n){if(n==='circle')return '<circle cx="50" cy="50" r="38"/>';c
 function clockSVG(h,m){const ha=((h%12)+m/60)*30,ma=m*6,hand=(a,l,w)=>`<line x1="50" y1="50" x2="${50+Math.sin(a*Math.PI/180)*l}" y2="${50-Math.cos(a*Math.PI/180)*l}" stroke="#3a1f4d" stroke-width="${w}" stroke-linecap="round"/>`;
   let t='';for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;t+=`<text x="${50+Math.sin(a)*35}" y="${54-Math.cos(a)*35}" font-size="11" font-weight="800" text-anchor="middle" fill="#3a1f4d">${i}</text>`}
   return `<svg class="clk" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#3a1f4d" stroke-width="4"/>${t}${hand(ha,22,6)}${hand(ma,33,4)}<circle cx="50" cy="50" r="4" fill="#ff6b5b"/></svg>`}
-function labelMat(s){if(labelCache[s])return labelCache[s];const t=tex((x,w,h)=>{x.fillStyle='#fff8f1';x.fillRect(0,0,w,h);x.strokeStyle='#3a1f4d';x.lineWidth=12;x.strokeRect(6,6,w-12,h-12);
-  if(s.startsWith('§s:')){drawShape(x,s.slice(3),w/2,h/2,38,'#ff6b5b');return}
-  if(s.startsWith('§c:')){x.fillStyle=COLS[s.slice(3)];x.beginPath();x.arc(w/2,h/2,44,0,Math.PI*2);x.fill();x.lineWidth=5;x.strokeStyle='#3a1f4d';x.stroke();return}
-  x.fillStyle='#3a1f4d';let f=100;x.font=`800 ${f}px "Baloo 2", Nunito, sans-serif`;while(f>30&&x.measureText(s).width>w-34){f-=4;x.font=`800 ${f}px "Baloo 2", Nunito, sans-serif`}x.textAlign='center';x.textBaseline='middle';x.fillText(s,w/2,h/2+6)},256,128);
+function labelMat(s){if(labelCache[s])return labelCache[s];const t=tex((x,w,h)=>{x.fillStyle='#fff8f1';x.fillRect(0,0,w,h);x.strokeStyle='#3a1f4d';x.lineWidth=10;x.strokeRect(5,5,w-10,h-10);
+  if(s.startsWith('§s:')){drawShape(x,s.slice(3),w/2,h/2,52,'#ff6b5b');return}
+  if(s.startsWith('§c:')){x.fillStyle=COLS[s.slice(3)];x.beginPath();x.arc(w/2,h/2,56,0,Math.PI*2);x.fill();x.lineWidth=5;x.strokeStyle='#3a1f4d';x.stroke();return}
+  x.fillStyle='#3a1f4d';let f=150;x.font=`800 ${f}px "Baloo 2", Nunito, sans-serif`;while(f>30&&x.measureText(s).width>w-28){f-=4;x.font=`800 ${f}px "Baloo 2", Nunito, sans-serif`}x.textAlign='center';x.textBaseline='middle';x.fillText(s,w/2,h/2+9)},256,160);
   return labelCache[s]=new THREE.MeshBasicMaterial({map:t})}
 function makeGate(Q){const g=new THREE.Group();Q.a.forEach((s,i)=>{const x=LANES[i],pm=M(GCOL[i]),tag=o=>{o.userData.lane=i;g.add(o)};
-  [part(pm,.16,3.3,.16,x-.98,1.65,0),part(pm,.16,3.3,.16,x+.98,1.65,0),part(pm,2.1,.14,.2,x,3.3,0),part(labelMat(s),1.8,.9,.1,x,2.75,0)].forEach(tag);
+  [part(pm,.16,3.75,.16,x-1.02,1.875,0),part(pm,.16,3.75,.16,x+1.02,1.875,0),part(pm,2.2,.14,.2,x,3.75,0),part(labelMat(s),2.04,1.28,.1,x,3.0,0)].forEach(tag);
   const cur=new THREE.Mesh(new THREE.PlaneGeometry(1.8,2.25),new THREE.MeshBasicMaterial({color:GCOL[i],transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false}));cur.position.set(x,1.15,0);tag(cur)});
   g.userData={gate:1,Q};return g}
 const greyM=M(0x9a8fa3);
@@ -725,7 +717,7 @@ function finish(){state='over';if(canSpeak)try{speechSynthesis.cancel()}catch(e)
   $('#o2').textContent=coins;setMusic(.25);show('#over')}
 
 function update(dt){clock+=dt;
-  const cap=mode==='learn'?13+age*1.4:31;speed=Math.min(cap,speed+dt*(mode==='learn'?.12:.25));
+  if(mode!=='learn')speed=Math.min(31,speed+dt*.25);
   for(const k in pow){pow[k]-=dt;if(pow[k]<=0){delete pow[k];SFX.powerEnd();drawPU()}}if((puDraw+=dt)>.15){puDraw=0;drawPU()}
   const dz=speed*dt*(pow.slow?.6:1);dist+=dz;roadT.offset.y+=dz/10;walkT.offset.y+=dz/4;
   if(mode==='free'&&dist>=nextStarD){nextStarD+=250;stars++;store.set('stars',stars);SFX.streak();toast('Star!','Keep running','good')}

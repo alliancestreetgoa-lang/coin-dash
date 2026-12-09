@@ -1,5 +1,5 @@
 // Coin Dash offline cache. Bump VERSION when files change.
-const VERSION = 'coin-dash-v7';
+const VERSION = 'coin-dash-v8';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'];
 self.addEventListener('install', e => {
