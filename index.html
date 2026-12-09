@@ -35,7 +35,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-
 .left,.right{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .pill small{font:700 .6em Nunito,sans-serif;opacity:.75}
 .hearts svg{width:1em;height:1em}
-.hearts .lost{opacity:.25}
+.hearts{gap:5px;align-items:center}.hearts b{min-width:1.3ch;font-weight:800}
+.hearts.hit{animation:hit .4s}@keyframes hit{30%{transform:scale(1.25)}}
 .round{pointer-events:auto;width:var(--btn);height:var(--btn);border-radius:50%;background:rgba(58,31,77,.82);color:#fff;font-size:18px;font-weight:800;display:grid;place-items:center;flex:none}
 #qbar{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 66px);width:min(92vw,580px);background:var(--card);border-radius:20px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(58,31,77,.3)}
 #qmain{flex:1;text-align:center}
@@ -48,15 +49,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-
 .dot.pat{box-shadow:inset 0 0 0 2px rgba(58,31,77,.35)}
 .shp{width:clamp(60px,10vh,96px);height:clamp(60px,10vh,96px)}.clk{width:clamp(76px,14vh,124px);height:clamp(76px,14vh,124px)}
 #pups{position:fixed;left:calc(env(safe-area-inset-left) + 10px);bottom:calc(env(safe-area-inset-bottom) + 12px);display:flex;flex-direction:column;gap:6px;pointer-events:none}
-.pu{background:rgba(58,31,77,.85);color:#fff;border-radius:14px;padding:6px 12px 8px;min-width:130px;font:800 15px "Baloo 2",sans-serif;border-left:6px solid var(--c)}
-.pu b{display:block;line-height:1.1}.pu i{display:block;height:5px;border-radius:3px;background:var(--c);margin-top:4px;transition:width .15s linear}
+.pu{background:rgba(58,31,77,.85);color:#fff;border-radius:8px;padding:2px 7px 4px;min-width:72px;font:800 11px "Baloo 2",sans-serif;border-left:4px solid var(--c)}
+.pu b{display:block;line-height:1.1}.pu i{display:block;height:3px;border-radius:2px;background:var(--c);margin-top:2px;transition:width .15s linear}
 .op{font:800 24px "Baloo 2",sans-serif;padding:0 4px}
 #qsay{width:48px;height:48px;border-radius:50%;background:var(--gold);flex:none;display:grid;place-items:center}
 #qsay svg{width:24px;height:24px}
-#toast{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%) scale(.9);background:var(--card);border-radius:12px;padding:5px 12px;font:800 clamp(15px,.5vw + 13px,19px)/1.1 "Baloo 2",sans-serif;text-align:center;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:88vw;box-shadow:0 10px 30px rgba(58,31,77,.3)}
+#toast{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%) scale(.9);background:var(--card);border-radius:8px;padding:2px 8px 3px;font:800 clamp(12px,.3vw + 11px,14px)/1.1 "Baloo 2",sans-serif;text-align:center;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:88vw;box-shadow:0 10px 30px rgba(58,31,77,.3)}
 #toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 #toast.good{color:#16806f}#toast.try{color:var(--plum)}
-#toast small{display:block;font:700 clamp(11px,.2vw + 10px,13px) Nunito,sans-serif;color:var(--plum);opacity:.8}
+#toast small{display:block;font:700 10px Nunito,sans-serif;color:var(--plum);opacity:.8}
 #sndBox{position:fixed;left:calc(env(safe-area-inset-left) + 10px);top:calc(env(safe-area-inset-top) + 10px);display:flex;gap:6px;z-index:2}
 #sndBox button{height:var(--btn);padding:0 14px;border-radius:999px;background:rgba(58,31,77,.82);color:#fff;font:800 14px Nunito,sans-serif}
 #sndBox button.off{opacity:.55;text-decoration:line-through}
@@ -115,7 +116,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-
   .card h1{font-size:28px}.card h2{font-size:26px}.sub{margin:2px 0 6px;font-size:14px}.lab{margin:8px 0 4px}
   #qbar{top:calc(env(safe-area-inset-top) + 8px);width:min(44vw,440px);padding:6px 6px 6px 12px;border-radius:16px}
   #qtext{font-size:22px}.dot{width:13px}#qsay{width:44px;height:44px}
-  #toast{top:55%;font-size:15px}
+  #toast{top:55%;font-size:12px}
   .big{min-height:50px;font-size:22px}}
 /* very small phones */
 @media (max-width:350px){.seg button{font-size:15px}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}#qbar{top:calc(env(safe-area-inset-top) + 60px)}}
@@ -162,7 +163,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-
     </div>
     <p class="hint" id="nowL"></p>
     <p class="hint">Swipe left or right to change lanes, up or tap to jump, down to slide. Keyboard: arrows or WASD.</p>
-    <p class="hint">Grab power-ups: Magnet, Shield, Super jump, Double coins, Slow motion, and Hint on learning runs.</p>
+    <p class="hint">You have 10 lives. A wrong answer or a bump costs one.</p><p class="hint">Grab power-ups: Magnet, Shield, Super jump, Double coins, Slow motion, and Hint on learning runs.</p>
     <button class="ghost" id="installB" hidden>Install on this device</button>
     <p class="ihelp" id="installHelp" hidden></p>
     <button class="ghost" id="grownB">For grown-ups</button>
@@ -512,7 +513,7 @@ const PU={magnet:{name:'Magnet',d:8,col:0xff4d5a,tip:'Pulls coins to you'},shiel
   double:{name:'Double coins',d:10,col:0xffcf3f,tip:'Every coin counts twice'},slow:{name:'Slow motion',d:7,col:0xb48cff,tip:'Everything slows down'},hint:{name:'Hint',d:0,col:0xff9f3f,tip:'Greys out a wrong answer'}};
 const puLabel={};
 function puSprite(k){if(!puLabel[k]){const t=tex((x,w,h)=>{x.fillStyle='rgba(58,31,77,.85)';x.beginPath();x.roundRect?x.roundRect(4,8,w-8,h-16,28):x.rect(4,8,w-8,h-16);x.fill();x.fillStyle='#fff';x.font='800 40px "Baloo 2", Nunito, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(PU[k].name,w/2,h/2+3)},256,80);puLabel[k]=new THREE.SpriteMaterial({map:t,depthWrite:false})}
-  const s=new THREE.Sprite(puLabel[k]);s.scale.set(1.9,.6,1);s.position.y=1.25;return s}
+  const s=new THREE.Sprite(puLabel[k]);s.scale.set(1.2,.38,1);s.position.y=1.1;return s}
 function makePU(k){const g=new THREE.Group(),i=new THREE.Group(),c=PU[k].col,m=new THREE.MeshLambertMaterial({color:c,emissive:c,emissiveIntensity:.35}),wm=M(0xffffff);g.add(i);
   const ring=new THREE.Mesh(new THREE.TorusGeometry(.62,.06,8,32),new THREE.MeshBasicMaterial({color:c}));i.add(ring);
   if(k==='magnet'){const u=new THREE.Mesh(new THREE.TorusGeometry(.3,.11,8,20,Math.PI),m);u.rotation.z=Math.PI;i.add(u,part(wm,.22,.18,.22,-.3,.09,0),part(wm,.22,.18,.22,.3,.09,0))}
@@ -655,13 +656,13 @@ let toastT=0;
 function toast(a,b,cls){const t=$('#toast');t.className=cls;t.textContent=a;if(b){const s=document.createElement('small');s.textContent=b;t.appendChild(s)}t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)}
 
 /* ================= GAME ================= */
-let dist=0,coins=0,speed=13,spawnAcc=0,gap=20,ph=0,deadT=0,shake=0,inv=0,hearts=3,best=store.get('best',0),shown=-1,clock=0;
+let dist=0,coins=0,speed=13,spawnAcc=0,gap=20,ph=0,deadT=0,shake=0,inv=0,hearts=10,best=store.get('best',0),shown=-1,clock=0;
 let pow={},hintNext=false,puDraw=0;
 let curQ=null,asked=0,right=0,rowsSince=0,ending=0,streak=0,combo=0,lastCoin=-9,stepSign=1,wasAir=false,starsAtStart=0,nextStarD=250;const QN=10;
 const P={lane:1,x:0,y:0,vy:0,slide:0};
 const score=()=>Math.floor(dist)+coins*10;
-const HEART='<svg viewBox="0 0 24 24"><path fill="#ff6b5b" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>';
-function drawHearts(){$('#hearts').innerHTML=[0,1,2].map(i=>HEART.replace('<svg','<svg class="'+(i<hearts?'':'lost')+'"')).join('')}
+const LIVES=10;const HEART='<svg viewBox="0 0 24 24"><path fill="#ff6b5b" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>';
+function drawHearts(){const h=$('#hearts');h.innerHTML=HEART+'<b>'+Math.max(0,hearts)+'</b>';h.setAttribute('aria-label',hearts+' lives left');h.classList.remove('hit');void h.offsetWidth;if(hearts<LIVES)h.classList.add('hit')}
 function show(id){['#menu','#paused','#over','#grown'].forEach(s=>$(s).hidden=s!==id);$('#hud').hidden=!(id===null||id==='#paused');$('#sndBox').hidden=id===null;$('#qbar').hidden=!(id===null&&curQ)}
 function drawQ(){const b=$('#qbar');if(!curQ){b.hidden=true;return}b.hidden=false;
   const d=$('#qdots');d.innerHTML='';const D=curQ.dots;
@@ -685,9 +686,9 @@ function answer(Q,lane){const ok=lane===Q.ok;record(Q,ok);curQ=null;drawQ();
     if(streak>=3&&(streak===3||streak%5===0)){coins+=5;$('#coins').textContent=coins;SFX.streak();toast(streak+' in a row!',Q.fact+' · bonus coins','good')}
     else{SFX.right();toast(any(['Yes!','You got it!','Great thinking!','Nice work!']),Q.fact,'good')}
     say('Yes! '+Q.fs)}
-  else{streak=0;SFX.wrong();toast('Good try!','It was '+lab(Q.a[Q.ok])+'. '+Q.fact,'try');say('Good try. '+Q.fs)}
+  else{streak=0;SFX.wrong();hearts--;drawHearts();if(hearts<=0){say('Good try. '+Q.fs);crash();return}toast('Good try! −1 life','It was '+lab(Q.a[Q.ok])+'. '+Q.fact,'try');say('Good try. '+Q.fs)}
   if(asked>=QN)ending=1.8}
-function start(){clearObjs();pow={};hintNext=false;drawPU();dist=0;coins=0;spawnAcc=0;hearts=3;inv=0;asked=0;right=0;rowsSince=0;ending=0;curQ=null;runNotes=[];shown=-1;streak=0;combo=0;clock=0;nextStarD=250;starsAtStart=stars;wasAir=false;
+function start(){clearObjs();pow={};hintNext=false;drawPU();dist=0;coins=0;spawnAcc=0;hearts=LIVES;inv=0;asked=0;right=0;rowsSince=0;ending=0;curQ=null;runNotes=[];shown=-1;streak=0;combo=0;clock=0;nextStarD=250;starsAtStart=stars;wasAir=false;
   speed=mode==='learn'?10+age*.3:13;gap=20;Object.assign(P,{lane:1,x:0,y:0,vy:0,slide:0});
   setChar();ch.g.rotation.set(0,0,0);
   if(mode==='learn'){spawnRow(-40);$('#scoreL').textContent='Stars';$('#hearts').hidden=false;drawHearts()}
@@ -741,7 +742,7 @@ function update(dt){clock+=dt;
       if(Math.abs(o.position.z)<.9&&Math.abs(o.position.x-P.x)<1&&Math.abs(o.position.y-(P.y+(sl?.5:1.1)))<1.4){S.remove(o);objs.splice(i,1);activatePU(u.pu);continue}}
     else if(u.coin){o.rotation.y+=dt*5;if(pow.magnet&&o.position.z>-16&&o.position.z<1){const f=Math.min(1,dt*7);o.position.x+=(P.x-o.position.x)*f;o.position.y+=(P.y+1.1-o.position.y)*f}
       if(Math.abs(o.position.z)<.8&&Math.abs(o.position.x-P.x)<.9&&Math.abs(o.position.y-(P.y+(sl?.5:1.1)))<1.2){S.remove(o);objs.splice(i,1);coins+=pow.double?2:1;$('#coins').textContent=coins;combo=clock-lastCoin<.6?combo+1:0;lastCoin=clock;SFX.coin(combo);continue}}
-    else if(u.gate){if(!u.done&&o.position.z>-.1){u.done=true;let li=0;LANES.forEach((x,k)=>{if(Math.abs(x-P.x)<Math.abs(LANES[li]-P.x))li=k});answer(u.Q,li)}}
+    else if(u.gate){if(!u.done&&o.position.z>-.1){u.done=true;let li=0;LANES.forEach((x,k)=>{if(Math.abs(x-P.x)<Math.abs(LANES[li]-P.x))li=k});answer(u.Q,li);if(state!=='run')return}}
     else if(inv<=0&&Math.abs(o.position.z)<u.d/2+.3&&Math.abs(o.position.x-P.x)<1.1){
       const hit=u.type==='wall'||(u.type==='low'&&P.y<.75)||(u.type==='high'&&!sl);
       if(hit&&pow.shield){delete pow.shield;drawPU();SFX.shield();inv=1;shake=.2;S.remove(o);objs.splice(i,1);toast('Shield saved you!','','good');continue}
