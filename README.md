@@ -6,8 +6,8 @@ A 3D learning runner game for children aged 5 to 8. It works on phones, tablets 
 
 Run down the road, collect coins, and run through the gate with the right answer. Questions are read aloud and adapt to the child.
 
-## Learning (74 learning steps in 5 subjects)
-- **Numbers:** counting to 5, 10 and 20, number words, numbers 1–20, 1–100 and 1–200, what comes next or before, biggest and smallest, counting by 2s, 5s and 10s, tens and ones
+## Learning (79 learning steps in 5 subjects)
+- **Numbers:** counting to 5, 10 and 20, number words, numbers 1–20, 1–100 and 1–200, what comes next, before and after, missing numbers to 100 and 200, biggest and smallest, counting by 2s, 5s and 10s, tens and ones
 - **Alphabet:** matching letters, big and small letters, next, missing and previous letters, alphabet order
 - **Phonics:** first, middle and last sounds, rhymes, blends (fr, st, cl…), sh/ch/th, magic e
 - **Words:** simple words, sight words, opposites, longer words, one and many, finish the sentence

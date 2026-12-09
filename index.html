@@ -246,6 +246,8 @@ const NUM=[
  {name:'Find numbers 1 to 100',g(){const n=rnd(11,100);return pack(n,shuf([+String(n).split('').reverse().join(''),n+10,n-10,n+1,n-1].filter(x=>x>0&&x<=110)),find(n))}},
  {name:'What comes next, to 100',g(){const n=rnd(20,97),c=n+2;return pack(c,[c+1,c+10,n],nextQs(n,c))}},
  {name:'Number before, to 100',g(){const n=rnd(12,100),c=n-1;return pack(c,[n+1,n-10,c-1],{q:`? , ${n}`,say:`What number comes just before ${n}?`,fact:`${c} comes before ${n}`,fs:`${c} comes before ${n}`})}},
+ {name:'Number after, to 100',g(){const n=rnd(11,99),c=n+1;return pack(c,[n-1,n+10,c+1],{q:`${n} , ?`,say:`What number comes just after ${n}?`,fact:`${c} comes after ${n}`,fs:`${c} comes after ${n}`})}},
+ {name:'Missing number, to 100',g(){const n=rnd(10,97),c=n+1;return pack(c,[c+10,n+3,c-10],{q:`${n} , ? , ${n+2}`,say:`${n}, something, ${n+2}. Which number is missing?`,fact:`${n}, ${c}, ${n+2}`,fs:`${n}, ${c}, ${n+2}`})}},
  {name:'Count by 10s to 100',g(){const s=10*rnd(0,7),c=s+30;return pack(c,[c+1,c+5,c-10],{q:`${s}, ${s+10}, ${s+20}, ?`,say:`${s}, ${s+10}, ${s+20}. What comes next?`,fact:`Counting by 10s: ${c}`,fs:`counting by tens, next is ${c}`})}},
  {name:'Count by 2s and 5s',g(){const st=any([2,5]),s=st*rnd(0,8),c=s+3*st;return pack(c,[c+1,c+st,c-1],{q:`${s}, ${s+st}, ${s+2*st}, ?`,say:`${s}, ${s+st}, ${s+2*st}. What comes next?`,fact:`Counting by ${st}s: ${c}`,fs:`counting by ${st}s, next is ${c}`})}},
  {name:'Even numbers',g(){const e=2*rnd(1,10),o=new Set();while(o.size<2)o.add(2*rnd(0,9)+1);return pack(e,[...o],{q:'Find the even number',say:'Which number is even? Even numbers share into twos.',fact:`${e} is even`,fs:`${e} is even`})}},
@@ -253,6 +255,9 @@ const NUM=[
  {name:'Find numbers 1 to 200',g(){const n=rnd(101,200);return pack(n,shuf([n+10,n-10,n+1,n-1,n-100+(n-100<10?10:0)].filter(x=>x>0)),find(n))}},
  {name:'What comes next, to 200',g(){const n=rnd(98,197),c=n+2;return pack(c,[c+1,c+10,n],nextQs(n,c))}},
  {name:'Biggest number, to 200',g(){const b=rnd(20,99);return pack(Math.max(b+100,b+rnd(1,9)),[b,b+rnd(1,9)],{q:'Biggest number?',say:'Which number is the biggest?',fact:`${b+100} is biggest`,fs:`${b+100} is the biggest`})}},
+ {name:'Number before, to 200',g(){const n=rnd(101,200),c=n-1;return pack(c,[n+1,n-10,c-1],{q:`? , ${n}`,say:`What number comes just before ${n}?`,fact:`${c} comes before ${n}`,fs:`${c} comes before ${n}`})}},
+ {name:'Number after, to 200',g(){const n=rnd(99,199),c=n+1;return pack(c,[n-1,n+10,c+1],{q:`${n} , ?`,say:`What number comes just after ${n}?`,fact:`${c} comes after ${n}`,fs:`${c} comes after ${n}`})}},
+ {name:'Missing number, to 200',g(){const n=rnd(98,197),c=n+1;return pack(c,[c+10,n+3,c-10],{q:`${n} , ? , ${n+2}`,say:`${n}, something, ${n+2}. Which number is missing?`,fact:`${n}, ${c}, ${n+2}`,fs:`${n}, ${c}, ${n+2}`})}},
  {name:'Count by 100s',g(){const s=100*rnd(0,6),c=s+300;return pack(c,[c+10,c+100,c-100],{q:`${s}, ${s+100}, ${s+200}, ?`,say:`${s}, ${s+100}, ${s+200}. What comes next?`,fact:`Counting by 100s: ${c}`,fs:`counting by hundreds, next is ${c}`})}},
  {name:'Hundreds, tens and ones',g(){const h=rnd(1,9),t=rnd(0,9),o=rnd(1,9),c=h*100+t*10+o;return pack(c,[h*100+o*10+t,c+100,c+10],{q:`${h} hundreds, ${t} tens, ${o} ones`,say:`${h} hundreds, ${t} tens and ${o} ones. What number is it?`,fact:`${h}00 + ${t}0 + ${o} = ${c}`,fs:`${h} hundreds, ${t} tens and ${o} ones make ${c}`})}},
  {name:'What comes next, to 1000',g(){const n=rnd(198,997),c=n+2;return pack(c,[c+1,c+10,n],nextQs(n,c))}}
